@@ -77,6 +77,7 @@ History (staging):
 | 2026-10-20 | (ClinicFlow API, env only) | `clinicflow-api-staging-00095-8ts` | Added this origin to `APP_CORS_ALLOWEDORIGINS` (rollback `00094-xgm`). Verified: SPDC, DRSDC, SMSDC origins allowed, unknown origin refused, API 200, no ERROR logs. |
 | 2026-12-01 | `7699841` | `spdc-frontend-staging-00002-p9q` | New clinic photos, Clinic Complete plan, WhatsApp off, new UI (owner asked for push + staging, 1 Dec 2026). 16 pages 200, noindex, `/login` 307 to the staging portal. |
 | 2026-12-01 | (ClinicFlow staging data) | n/a | Owner ran `apply-plan.py`: staging clinic is now Clinic Complete (Small), WhatsApp override off, review link set, logo, cover and 13 gallery photos uploaded. |
+| 2026-12-02 | `67b3217` | `spdc-frontend-staging-00003-88f` | Full-width photo hero, bigger photos, no "MDS" anywhere (owner feedback). Pages 200, noindex, 0 MDS mentions on 6 sampled pages. `apply-plan.py` must be re-run to update the doctor record and clinic description in ClinicFlow. |
 
 Redeploy staging (all NEXT_PUBLIC_* values are baked in at build time):
 
