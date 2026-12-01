@@ -19,8 +19,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   if (!d) return {};
   return pageMetadata({
     path: `/doctors/${d.slug}`,
-    title: `${d.displayName}, ${d.qualification.replace(/ \(.+\)/, '')} — Dentist in ${siteClinic.address.locality.split(',').pop()!.trim()}`,
-    description: `${d.displayName} (${d.qualification.replace(/ \(.+\)/, '')}) at ${siteClinic.name.value}, ${siteClinic.address.street}, ${siteClinic.address.locality.split(',')[0]}. ${d.summary}`,
+    title: `${d.displayName}, ${d.specialty} — Dentist in ${siteClinic.address.locality.split(',').pop()!.trim()}`,
+    description: `${d.displayName} (${d.specialty}) at ${siteClinic.name.value}, ${siteClinic.address.street}, ${siteClinic.address.locality.split(',')[0]}. ${d.summary}`,
   });
 }
 
@@ -31,8 +31,8 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
   const photo = d.photo ? getImage(d.photo) : null;
   const photo2 = d.photoSecondary ? getImage(d.photoSecondary) : null;
   const facts = [
-    { icon: 'badge-check', label: 'Qualification', value: d.qualification.replace(/ \(.+\)/, '') },
-    { icon: 'stethoscope', label: 'Role', value: d.isHead ? d.role : d.specialty },
+    { icon: 'badge-check', label: 'Specialty', value: d.specialty },
+    { icon: 'stethoscope', label: 'Role', value: d.role || 'Dentist' },
     ...(d.experienceYears ? [{ icon: 'award', label: 'Experience', value: `${d.experienceYears}+ years` }] : []),
     { icon: 'sparkles', label: 'Treatment areas', value: String(treats.length) },
   ];
@@ -50,7 +50,7 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
           {!photo && <Avatar initials={d.initials} size="lg" />}
           <div>
             <p className="font-heading text-xl text-primaryDeep">
-              {d.qualification} · {d.specialty}
+              {d.specialty}
             </p>
             {!photo && <p className="mt-1 text-sm text-textSecondary">Photo coming soon</p>}
             <BookButton className="btn-cta mt-5" prefill={{ doctor: d.slug }}>

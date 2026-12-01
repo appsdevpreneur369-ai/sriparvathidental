@@ -148,7 +148,7 @@
       }
     ],
     "_note_gallery": "The clinic's own photos (content/gallery.json), uploaded to the clinic's branch gallery by apply-plan.py.",
-    "description": "Sri Parvathi Dental Clinic is a family dental clinic led by Dr. Ramakanth, MDS, on the first floor of Perreddy Complex at Pathur Road Cross, Tadepalle, near Reliance Digital."
+    "description": "Sri Parvathi Dental Clinic is a family dental clinic led by Dr. Ramakanth, on the first floor of Perreddy Complex at Pathur Road Cross, Tadepalle, near Reliance Digital."
   },
   "owner": {
     "email": "appsdevpreneur369+spdc-admin@gmail.com",
@@ -158,18 +158,18 @@
     "phone": null,
     "_note": "CLINIC_ADMIN (front desk / owner) login, separate from Dr. Ramakanth's DOCTOR account (one AppUser cannot hold two roles). PLACEHOLDER email and name until the clinic names its admin."
   },
-  "_note_doctorNames": "The API requires a non-blank lastName. Single-name doctors get lastName \"MDS\" (PLACEHOLDER), as in the other tenant files. The website matches ClinicFlow doctors by first name when content lastName is empty.",
+  "_note_doctorNames": "The API requires a non-blank lastName. Single-name doctors get lastName \".\" (PLACEHOLDER, never a degree: owner, 1 Dec 2026). The website matches ClinicFlow doctors by first name when content lastName is empty.",
   "doctors": [
     {
       "email": "appsdevpreneur369+spdc-ramakanth@gmail.com",
       "password": null,
       "firstName": "Ramakanth",
-      "lastName": "MDS",
+      "lastName": ".",
       "phone": null,
       "mciRegistrationNumber": "PENDING-VERIFICATION-RAMAKANTH",
-      "specialization": "Dental Surgeon · Lead Dentist",
-      "qualification": "MDS (Master of Dental Surgery)",
-      "bio": "Dr. Ramakanth is the dentist behind Sri Parvathi Dental Clinic at Pathur Road Cross, Tadepalle. He holds an MDS — a postgraduate master's degree in dental surgery taken after the five-year BDS. Patients reviewing the clinic on Google most often mention his patience, the clinic's helpful staff and modern equipment, and treatments such as root canals and wisdom tooth removal. At your first visit he examines your teeth and gums, explains what he finds and talks you through your options before any treatment starts.",
+      "specialization": "General & Family Dentistry · Lead Dentist",
+      "qualification": null,
+      "bio": "Dr. Ramakanth is the dentist behind Sri Parvathi Dental Clinic at Pathur Road Cross, Tadepalle, and sees every patient himself. Patients reviewing the clinic on Google most often mention his patience, the clinic's helpful staff and modern equipment, and treatments such as root canals and wisdom tooth removal. At your first visit he examines your teeth and gums, explains what he finds and talks you through your options before any treatment starts.",
       "isOwner": true
     }
   ],
@@ -272,7 +272,7 @@
   "flags": [
     "SPDC: plan CLINIC COMPLETE -- after onboarding run scripts/staging/apply-plan.py (bundle, WhatsApp switch, review link, logo, photos).",
     "SPDC: doctor(s) use placeholder mciRegistrationNumber PENDING-VERIFICATION-<NAME>; replace with the State Dental Council number before any real e-prescription.",
-    "SPDC: Dr. Ramakanth has placeholder lastName \"MDS\" (API requires a surname).",
+    "SPDC: Dr. Ramakanth has placeholder lastName \".\" (API requires a surname). No degree is shown anywhere (owner, 1 Dec 2026).",
     "SPDC: clinic email is not confirmed (null). WhatsApp is switched off until the owner says otherwise.",
     "SPDC: implants and braces/aligners may involve a visiting specialist (to be confirmed); first consultation with Dr. Ramakanth.",
     "SPDC: new clinics start PENDING -- a super-admin must set status ACTIVE (PUT /clinics/{id}) before the public booking page works; the importer does not do this."

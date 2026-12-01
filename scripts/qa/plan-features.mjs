@@ -67,7 +67,8 @@ check('appointment reminders on, with a time before the visit', usage.data?.remi
 const day = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
 const me2 = (await call('GET', '/patients/me', await login('patient2'))).data;
 let later = null;
-for (const t of ['12:00', '13:20', '14:40', '16:00', '17:20', '18:40']) {
+const candidates = Array.from({ length: 40 }, () => `${String(10 + Math.floor(Math.random() * 11)).padStart(2, '0')}:${String(Math.floor(Math.random() * 6) * 10).padStart(2, '0')}`);
+for (const t of candidates) {
   const r = await call('POST', '/appointments/admin-book', admin, { patientId: me2.id, doctorId, branchId, date: day, startTime: t, notes: 'Reminder check', allowOutsideSchedule: true });
   if (r.status < 300) { later = r.data; break; }
 }
@@ -80,8 +81,8 @@ const patient = await login('patient2');
 const me = (await call('GET', '/patients/me', patient)).data;
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 let visit = null;
-for (const h of [12, 13, 14, 15, 16, 17, 18, 19]) {
-  const r = await call('POST', '/appointments/admin-book', admin, { patientId: me.id, doctorId, branchId, date: today, startTime: `${h}:${String(Math.floor(Math.random() * 3) * 20).padStart(2, '0')}`, notes: 'Review booster check', allowOutsideSchedule: true });
+for (const h of Array.from({ length: 40 }, () => `${String(10 + Math.floor(Math.random() * 11)).padStart(2, '0')}:${String(Math.floor(Math.random() * 6) * 10).padStart(2, '0')}`)) {
+  const r = await call('POST', '/appointments/admin-book', admin, { patientId: me.id, doctorId, branchId, date: today, startTime: h, notes: 'Review booster check', allowOutsideSchedule: true });
   if (r.status < 300) { visit = r.data; break; }
 }
 if (visit) {

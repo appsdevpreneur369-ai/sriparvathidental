@@ -122,7 +122,10 @@
   /* Headline accent: a slow gold-to-mint shimmer (dark hero only). */
   .gradient-accent { background-image: linear-gradient(100deg, rgb(var(--c-cta)) 20%, rgb(var(--c-mint)) 45%, rgb(var(--c-cta)) 70%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
   @media (min-width: 1024px) { .gradient-accent { animation: shimmer 6s linear 2; } }
-  .glass-dark { background: rgb(var(--c-onDark) / 0.08); border: 1px solid rgb(var(--c-onDark) / 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .hero-veil { background: linear-gradient(90deg, rgb(var(--c-navy) / .93) 0%, rgb(var(--c-navy) / .8) 38%, rgb(var(--c-primaryDeep) / .38) 64%, rgb(var(--c-primaryDeep) / .08) 100%), linear-gradient(0deg, rgb(var(--c-navy) / .55) 0%, transparent 28%); }
+  /* Phones: the room shows clearly in the top band, then the veil deepens behind the words. */
+  .hero-veil-mobile { background: linear-gradient(180deg, rgb(var(--c-navy) / .05) 0%, rgb(var(--c-navy) / .25) 55%, rgb(var(--c-navy) / .9) 88%, rgb(var(--c-navy)) 100%); }
+  .glass-dark { background: rgb(var(--c-navy) / 0.7); border: 1px solid rgb(var(--c-onDark) / 0.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   /* Cursor-following glow (PointerEffects sets --mx/--my). */
   .spotlight { position: relative; isolation: isolate; }
   .spotlight::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-mint) / 0.45), transparent 70%); opacity: 0; transition: opacity .3s ease; }

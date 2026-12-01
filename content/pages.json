@@ -1,21 +1,21 @@
 {
-  "_note": "Per-page <title> (a suffix ' | Sri Parvathi Dental, Tadepalli' is added when it fits in 60 characters), meta description (50–170 characters), H1 and intro. Local keywords: dentist in Tadepalli, dental clinic Tadepalli, MDS dentist near Vijayawada / Guntur.",
+  "_note": "Per-page <title> (a suffix ' | Sri Parvathi Dental, Tadepalli' is added when it fits in 60 characters), meta description (50–170 characters), H1 and intro. Local keywords: dentist in Tadepalli, dental clinic Tadepalli, dentist near Vijayawada / Guntur.",
   "home": {
     "title": "Sri Parvathi Dental Clinic | Dentist in Tadepalli",
-    "description": "Dental clinic in Tadepalli led by Dr. Ramakanth, MDS. Check-ups, root canals, wisdom teeth, implants and braces at Pathur Road Cross, near Reliance Digital.",
+    "description": "Dental clinic in Tadepalli led by Dr. Ramakanth. Check-ups, root canals, wisdom teeth, implants and braces at Pathur Road Cross, near Reliance Digital.",
     "absoluteTitle": true
   },
   "about": {
     "title": "About Our Dental Clinic in Tadepalli",
-    "description": "Meet Sri Parvathi Dental Clinic: an MDS-led family dental clinic on the first floor of Perreddy Complex, Pathur Road Cross, Tadepalle.",
+    "description": "Meet Sri Parvathi Dental Clinic: a family dental clinic on the first floor of Perreddy Complex, Pathur Road Cross, Tadepalle.",
     "h1": "A neighbourhood clinic that takes its time",
     "intro": "Sri Parvathi Dental Clinic sits a few steps from Pathur Road Cross in Tadepalle. Here is how we work, and what to expect when you visit."
   },
   "doctors": {
-    "title": "Our Dentist — Dr. Ramakanth, MDS",
-    "description": "Dr. Ramakanth, MDS leads Sri Parvathi Dental Clinic in Tadepalli. Read his profile, consultation timings and book an appointment online.",
+    "title": "Our Dentist — Dr. Ramakanth",
+    "description": "Dr. Ramakanth leads Sri Parvathi Dental Clinic in Tadepalli. Read his profile, consultation timings and book an appointment online.",
     "h1": "The dentist you'll see",
-    "intro": "Every consultation at Sri Parvathi Dental Clinic is with Dr. Ramakanth, MDS."
+    "intro": "Every consultation at Sri Parvathi Dental Clinic is with Dr. Ramakanth."
   },
   "treatments": {
     "title": "Dental Treatments in Tadepalli",
@@ -43,7 +43,7 @@
   },
   "book": {
     "title": "Book a Dental Appointment",
-    "description": "Book an appointment with Dr. Ramakanth, MDS at Sri Parvathi Dental Clinic, Tadepalli. Choose a reason, pick a time and confirm with a mobile code.",
+    "description": "Book an appointment with Dr. Ramakanth at Sri Parvathi Dental Clinic, Tadepalli. Choose a reason, pick a time and confirm with a mobile code.",
     "h1": "Book your visit",
     "intro": "It takes about a minute. You'll get a confirmation as soon as your time is booked."
   },

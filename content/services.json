@@ -1,5 +1,5 @@
 {
-  "_note": "Treatment categories (URL /treatments/<slug>). The clinic has NOT yet confirmed its list of services: every category is 'placeholder' and is shown with a Draft badge on staging (PENDING_ITEMS.md). Root canals and wisdom tooth removal are mentioned in the clinic's Google reviews; the rest is a typical general-practice list for an MDS-led clinic, to be confirmed or trimmed by Dr. Ramakanth. 'confirmSpecialist: true' = may involve a visiting specialist (to be confirmed); the first consultation is always with Dr. Ramakanth. Visit counts are typical ranges and always say 'usually'. Prices are never published. 'size' controls the tile size on /treatments (lg | md | sm).",
+  "_note": "Treatment categories (URL /treatments/<slug>). The clinic has NOT yet confirmed its list of services: every category is 'placeholder' and is shown with a Draft badge on staging (PENDING_ITEMS.md). Root canals and wisdom tooth removal are mentioned in the clinic's Google reviews; the rest is a typical general-practice list for a family clinic, to be confirmed or trimmed by Dr. Ramakanth. 'confirmSpecialist: true' = may involve a visiting specialist (to be confirmed); the first consultation is always with Dr. Ramakanth. Visit counts are typical ranges and always say 'usually'. Prices are never published. 'size' controls the tile size on /treatments (lg | md | sm).",
   "priceNote": "Fees depend on what the examination shows, so Dr. Ramakanth explains the plan and its cost before any treatment begins.",
   "categories": [
     {
@@ -33,7 +33,7 @@
         { "q": "Does scaling damage the enamel?", "a": "No. Scaling removes tartar sitting on the tooth surface; it does not remove enamel. Teeth can feel slightly sensitive for a day or two afterwards while the gums settle." },
         { "q": "Are tooth-coloured fillings strong enough for back teeth?", "a": "For small and medium cavities they usually are. If a cavity is very large, a crown may protect the tooth better — you will be told which applies to you." }
       ],
-      "seo": { "title": "Dental Check-ups & Fillings in Tadepalli", "description": "Dental check-ups, scaling and tooth-coloured fillings at Sri Parvathi Dental Clinic, Pathur Road Cross, Tadepalle — with Dr. Ramakanth, MDS." }
+      "seo": { "title": "Dental Check-ups & Fillings in Tadepalli", "description": "Dental check-ups, scaling and tooth-coloured fillings at Sri Parvathi Dental Clinic, Pathur Road Cross, Tadepalle — with Dr. Ramakanth." }
     },
     {
       "slug": "root-canal-treatment",
@@ -65,7 +65,7 @@
         { "q": "Can I just have the tooth removed instead?", "a": "Sometimes, yes — but losing a tooth can lead to neighbouring teeth drifting and chewing on one side. Dr. Ramakanth will explain the pros and cons of saving versus removing your particular tooth." },
         { "q": "Why do I need a crown after a root canal?", "a": "A root-treated back tooth is often weakened by the original decay. A crown holds it together and greatly reduces the risk of it splitting later." }
       ],
-      "seo": { "title": "Root Canal Treatment in Tadepalli", "description": "Root canal treatment to save painful or infected teeth at Sri Parvathi Dental Clinic, Tadepalle, by Dr. Ramakanth, MDS. Near Vijayawada and Guntur." }
+      "seo": { "title": "Root Canal Treatment in Tadepalli", "description": "Root canal treatment to save painful or infected teeth at Sri Parvathi Dental Clinic, Tadepalle, by Dr. Ramakanth. Near Vijayawada and Guntur." }
     },
     {
       "slug": "tooth-extraction",
@@ -97,7 +97,7 @@
         { "q": "How long does healing take after an extraction?", "a": "The gum usually feels much better within a week. Bone underneath keeps remodelling for a few months, which is normal." },
         { "q": "Can I eat after a tooth is removed?", "a": "Yes, once the numbness wears off — choose soft, lukewarm food and chew on the other side for the first day or two." }
       ],
-      "seo": { "title": "Wisdom Tooth Removal in Tadepalli", "description": "Tooth extraction and wisdom tooth removal at Sri Parvathi Dental Clinic, Pathur Road Cross, Tadepalle. Gentle care with Dr. Ramakanth, MDS." }
+      "seo": { "title": "Wisdom Tooth Removal in Tadepalli", "description": "Tooth extraction and wisdom tooth removal at Sri Parvathi Dental Clinic, Pathur Road Cross, Tadepalle. Gentle care with Dr. Ramakanth." }
     },
     {
       "slug": "gum-treatment",
@@ -187,7 +187,7 @@
         { "q": "How long does the implant process take?", "a": "Often a few months from placement to the final crown, because the bone needs time to bond with the implant. Your own timeline is explained at the consultation." },
         { "q": "Am I too old for an implant?", "a": "Age alone is rarely the issue; bone, gum health and conditions such as uncontrolled diabetes matter more. A consultation is the way to find out." }
       ],
-      "seo": { "title": "Dental Implants in Tadepalli", "description": "Dental implant consultations at Sri Parvathi Dental Clinic, Tadepalle — with Dr. Ramakanth, MDS. Fixed replacement for missing teeth near Vijayawada." }
+      "seo": { "title": "Dental Implants in Tadepalli", "description": "Dental implant consultations at Sri Parvathi Dental Clinic, Tadepalle — with Dr. Ramakanth. Fixed replacement for missing teeth near Vijayawada." }
     },
     {
       "slug": "dentures",

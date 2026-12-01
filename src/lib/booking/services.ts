@@ -246,7 +246,7 @@ export class ClinicFlowBookingService extends ContentBackedService {
       kind: 'booked',
       appointmentId: a.id,
       status: a.status,
-      // Prefer the website's name: core stores placeholder surnames (e.g. "MDS") for single-name doctors.
+      // Prefer the website's name: core stores placeholder surnames (e.g. ".") for single-name doctors.
       doctorName: this.doctor(req.doctorSlug)?.displayName ?? a.doctorName ?? '',
       branchName: a.branchName ?? undefined,
       date: a.appointmentDate,

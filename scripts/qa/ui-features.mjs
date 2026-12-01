@@ -72,7 +72,7 @@ if (run('home')) {
   const held = await current();
   await wait(6200);
   check('pause button stops the slideshow', (await current()) === held && !!(await page.$('button[aria-label="Play photo slideshow"]')));
-  await page.click('button[aria-label="Show photo: X-ray unit"]');
+  await page.click('button[aria-label="Show photo: Chairside"]');
   await wait(400);
   check('progress bars jump to a photo', (await current()) === 2);
   await page.waitForFunction(() => /Next free slot/i.test(document.body.innerText), { timeout: 20000 }).catch(() => null);
@@ -286,9 +286,10 @@ if (run('phone')) {
   const { page } = t;
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check('phone: no sideways scrolling on the home page', (await overflow()) <= 0);
-  await into(page, '#tour-panel');
+  await into(page, '#tour-tab-sterilisation'); // centred, so the fixed bottom bar is not on top of it
   await page.tap('#tour-tab-sterilisation');
   await wait(900);
+  await into(page, '#tour-panel .hotspot');
   await page.tap('#tour-panel .hotspot');
   await wait(300);
   check('phone: tour works by touch', (await attr(page, '#tour-tab-sterilisation', 'aria-selected')) === 'true' && !!(await page.$('#tour-panel .hotspot[aria-pressed=true]')));

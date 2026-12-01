@@ -6,11 +6,13 @@ import { Icon } from '../ui/Icon';
 
 export type Slide = { src: string; width: number; height: number; alt: string; label: string; objectPosition?: string };
 
-const SLIDE_MS = 5500;
+const SLIDE_MS = 6000;
 
 /**
- * The clinic's own photos, cross-fading with a slow zoom. Pauses on hover, keyboard focus and the pause button, and
- * never auto-advances with "reduce motion". Only the first photo is loaded up front; the others as their turn nears.
+ * Full-width hero background: the clinic's own photos cross-fading with a slow zoom, under a veil that keeps the words
+ * readable (clear photo band on phones, left-to-right on desktop). Pauses on hover, keyboard focus and the pause button,
+ * and never auto-advances with "reduce motion". Only the first photo loads up front (it is the LCP image).
+ * Render inside a `relative isolate overflow-hidden` section; the controls sit in the photo band / lower right.
  */
 export function HeroShowcase({ slides }: { slides: Slide[] }) {
   const [at, setAt] = useState(0);
@@ -23,7 +25,6 @@ export function HeroShowcase({ slides }: { slides: Slide[] }) {
 
   useEffect(() => {
     setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // Load the other photos after the page has settled.
     const go = () => setReady(true);
     if (document.readyState === 'complete') go();
     else {
@@ -45,55 +46,62 @@ export function HeroShowcase({ slides }: { slides: Slide[] }) {
   }, [running, at, slides.length]);
 
   return (
-    <div
-      className="absolute inset-0"
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="Photos of our clinic"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHeld(false)}
-    >
-      {slides.map((s, i) =>
-        seen.includes(i) || i === at ? (
-          <div key={s.src} className={cn('absolute inset-0 transition-opacity duration-1000', i === at ? 'opacity-100' : 'opacity-0')} aria-hidden={i !== at}>
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              priority={i === 0}
-              sizes="(min-width:1024px) 560px, 100vw"
-              className={cn('object-cover', i === at && !still && 'animate-kenburns')}
-              style={{ objectPosition: s.objectPosition }}
-            />
-          </div>
-        ) : null,
-      )}
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy/85 to-transparent" />
-      <div className="absolute inset-x-3 bottom-2 flex items-end gap-2 sm:inset-x-5 sm:bottom-3">
-        <ul className="flex min-w-0 flex-1 gap-1.5">
-          {slides.map((s, i) => (
-            <li key={s.src} className="min-w-0 flex-1">
-              <button type="button" onClick={() => setAt(i)} aria-current={i === at} aria-label={`Show photo: ${s.label}`} className="flex min-h-[52px] w-full min-w-[44px] flex-col justify-end gap-1.5 pb-2 text-left">
-                <span className={cn('hidden truncate text-xs font-bold text-onDark sm:block', i !== at && 'opacity-70')}>{s.label}</span>
-                <span className="block h-1 w-full overflow-hidden rounded-full bg-onDark/35">
-                  <span
-                    key={`${i === at}-${running}`}
-                    className={cn('block h-full origin-left rounded-full bg-cta', i === at ? (running ? 'animate-progress' : '') : i < at ? '' : 'scale-x-0')}
-                    style={i === at && running ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
-                  />
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {slides.length > 1 && !still && (
-          <button type="button" onClick={() => setStopped((v) => !v)} aria-label={stopped ? 'Play photo slideshow' : 'Pause photo slideshow'} className="mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-onDark/15 text-onDark backdrop-blur hover:bg-onDark/30">
-            <Icon name={stopped ? 'play' : 'pause'} className="h-4 w-4" />
-          </button>
+    <>
+      <div className="absolute inset-x-0 top-0 -z-20 h-[320px] overflow-hidden sm:h-[460px] lg:h-full">
+        {slides.map((s, i) =>
+          seen.includes(i) || i === at ? (
+            <div key={s.src} className={cn('absolute inset-0 transition-opacity duration-1000', i === at ? 'opacity-100' : 'opacity-0')} aria-hidden={i !== at}>
+              <Image
+                src={s.src}
+                alt={i === at ? s.alt : ''}
+                fill
+                priority={i === 0}
+                fetchPriority={i === 0 ? 'high' : undefined}
+                sizes="100vw"
+                className={cn('object-cover', i === at && !still && 'animate-kenburns')}
+                style={{ objectPosition: s.objectPosition }}
+              />
+            </div>
+          ) : null,
         )}
+        <div aria-hidden="true" className="hero-veil-mobile absolute inset-0 lg:hidden" />
+        <div aria-hidden="true" className="hero-veil absolute inset-0 hidden lg:block" />
       </div>
-    </div>
+
+      <div
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Photos of our clinic"
+        className="absolute inset-x-3 top-[250px] z-10 sm:inset-x-6 sm:top-[390px] lg:inset-x-auto lg:right-8 lg:top-auto lg:bottom-28 lg:w-[26rem] xl:right-[max(2rem,calc((100vw-78rem)/2+2rem))]"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHeld(false)}
+      >
+        <div className="flex items-end gap-2">
+          <ul className="flex min-w-0 flex-1 gap-1.5">
+            {slides.map((s, i) => (
+              <li key={s.src} className="min-w-0 flex-1">
+                <button type="button" onClick={() => setAt(i)} aria-current={i === at} aria-label={`Show photo: ${s.label}`} className="flex min-h-[52px] w-full min-w-[44px] flex-col justify-end gap-1.5 pb-2 text-left">
+                  <span className={cn('hidden truncate text-xs font-bold text-onDark drop-shadow sm:block', i !== at && 'opacity-75')}>{s.label}</span>
+                  <span className="block h-1 w-full overflow-hidden rounded-full bg-onDark/40">
+                    <span
+                      key={`${i === at}-${running}`}
+                      className={cn('block h-full origin-left rounded-full bg-cta', i === at ? (running ? 'animate-progress' : '') : i < at ? '' : 'scale-x-0')}
+                      style={i === at && running ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
+                    />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {slides.length > 1 && !still && (
+            <button type="button" onClick={() => setStopped((v) => !v)} aria-label={stopped ? 'Play photo slideshow' : 'Pause photo slideshow'} className="mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy/50 text-onDark backdrop-blur hover:bg-navy/70">
+              <Icon name={stopped ? 'play' : 'pause'} className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      </div>
+    </>
   );
 }

@@ -16,7 +16,7 @@ export function siteSearchEntries(): SearchEntry[] {
     { title: 'Contact, timings and directions', group: 'Pages' as const, href: '/contact', keywords: 'address map phone hours location' },
     { title: 'Ask the clinic a question', group: 'Pages' as const, href: '/contact#ask', keywords: 'enquiry message query' },
     { title: 'Dental emergency', group: 'Pages' as const, href: '/emergency', keywords: 'pain swelling bleeding broken knocked out urgent' },
-    ...siteDoctors.map((d) => ({ title: d.displayName, group: 'Pages' as const, href: `/doctors/${d.slug}`, hint: `${d.qualification} · ${d.specialty}`, keywords: 'doctor dentist' })),
+    ...siteDoctors.map((d) => ({ title: d.displayName, group: 'Pages' as const, href: `/doctors/${d.slug}`, hint: d.specialty, keywords: 'doctor dentist' })),
     ...articles.map((a) => ({ title: a.meta.title, group: 'Guides' as const, href: `/patient-education/${a.meta.slug}`, hint: a.meta.description })),
   ].filter((e, i, all) => all.findIndex((x) => x.href === e.href) === i);
 }

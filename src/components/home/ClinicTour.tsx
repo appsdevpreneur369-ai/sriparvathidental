@@ -75,8 +75,8 @@ export function ClinicTour({ stops }: { stops: TourStop[] }) {
         ))}
       </div>
 
-      <div id="tour-panel" role="tabpanel" aria-labelledby={`tour-tab-${stop.id}`} className="grid lg:grid-cols-[1.7fr_1fr]">
-        <div className="relative flex items-center justify-center overflow-hidden bg-navy p-3 [--stage-h:360px] sm:[--stage-h:520px]">
+      <div id="tour-panel" role="tabpanel" aria-labelledby={`tour-tab-${stop.id}`} className="grid lg:grid-cols-[2.1fr_1fr]">
+        <div className="relative flex items-center justify-center overflow-hidden bg-navy p-3 [--stage-h:420px] sm:[--stage-h:680px]">
           {/* soft backdrop from the same photo fills the space around upright pictures */}
           <Image key={`bg-${stop.id}`} src={stop.photo.src} alt="" fill sizes="64px" className="scale-125 object-cover opacity-35 blur-2xl" />
           <div className="relative flex min-h-[var(--stage-h)] w-full items-center justify-center">

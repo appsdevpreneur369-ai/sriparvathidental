@@ -160,7 +160,8 @@ export const DoctorSchema = z.object({
   lastName: z.string(),
   displayName: z.string().min(1),
   initials: z.string().min(1).max(3),
-  qualification: z.string().min(1),
+  /** Empty on purpose (owner, 1 Dec 2026): only the specialization is shown. */
+  qualification: z.string(),
   specialty: z.string().min(1),
   schemaSpecialty: z.string().min(1),
   role: z.string(),

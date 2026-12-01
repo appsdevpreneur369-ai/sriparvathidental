@@ -59,22 +59,19 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ---------- Hero: our own rooms, live availability ---------- */}
-      <section className="on-dark relative isolate overflow-hidden bg-navy text-onDark xl:-mt-[88px] xl:pt-[88px]">
-        <div aria-hidden="true" className="bg-waves pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/4 -z-10 hidden h-[30rem] w-[30rem] animate-aurora rounded-full bg-primary/30 blur-3xl lg:block" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 -z-10 hidden h-[26rem] w-[26rem] animate-aurora rounded-full bg-mint/15 blur-3xl [animation-delay:-7s] lg:block" />
-        <div className="container-site grid gap-y-8 pb-32 pt-6 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-4 lg:pb-36 lg:pt-16">
-          {/* Phones: photo, then words, then live chips. Desktop: words beside the photo and chips. */}
-          <div className="order-2 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
+      {/* ---------- Hero: our own rooms, full width, live availability ---------- */}
+      <section className="on-dark relative isolate overflow-hidden bg-navy text-onDark xl:-mt-[88px]">
+        <HeroShowcase slides={slides} />
+        <div className="container-site relative grid items-end gap-10 pb-36 pt-[352px] sm:pt-[496px] lg:min-h-[720px] lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:pb-44 lg:pt-36 xl:pt-44">
+          <div>
             <p className="eyebrow eyebrow-dark animate-fade-up">
               {h.hero.badge} <DraftBadge status={h.status} onDark />
             </p>
-            <h1 className="mt-6 !text-onDark">
+            <h1 className="mt-5 !text-onDark" style={{ fontSize: 'clamp(2.4rem, 5.4vw, 4.4rem)' }}>
               <span className="block">{h.hero.titleLine1}</span>
               <span className="italic-accent gradient-accent block pb-1">{h.hero.titleLine2}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-onDarkMuted">{h.hero.lead}</p>
+            <p className="mt-5 max-w-xl text-lg text-onDarkMuted">{h.hero.lead}</p>
             <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:240ms]">
               <BookButton className="btn-cta !min-h-[54px] !px-7 !text-base">
                 <Icon name="calendar-check" /> {h.hero.primaryCta}
@@ -107,39 +104,27 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative order-1 mx-auto w-full max-w-[460px] animate-zoom-in lg:order-none lg:col-start-2 lg:row-start-1 lg:mr-0">
-            <div className="relative">
-              <div aria-hidden="true" className="absolute -right-3 -top-3 h-full w-full rounded-blob border-2 border-cta/60" />
-              <div className="tilt relative aspect-[16/11] overflow-hidden rounded-blob bg-navySoft shadow-2xl sm:aspect-[4/3] lg:aspect-[7/8]" data-tilt="5">
-                <HeroShowcase slides={slides} />
-                <p className="pointer-events-none absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-navy/70 px-3 py-1.5 text-xs font-bold text-onDark backdrop-blur">
-                  <Icon name="camera" className="h-3.5 w-3.5 text-cta" /> Our clinic
-                </p>
-              </div>
-            </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:ml-auto lg:w-full lg:max-w-[26rem] lg:flex-col lg:pb-14">
             {google && (
-              <a href={google.url} target="_blank" rel="noopener noreferrer" className="absolute -left-1 top-3 flex animate-drift items-center gap-3 rounded-2xl bg-surface px-3 py-2 text-text shadow-lift sm:-left-10 lg:top-14 lg:px-4 lg:py-3">
-                <span className="font-heading text-3xl font-semibold text-navy">{VARS.googleRating}</span>
+              <a href={google.url} target="_blank" rel="noopener noreferrer" className="glass-dark flex flex-1 items-center gap-4 rounded-2xl px-4 py-3 text-onDark transition-transform hover:-translate-y-1">
+                <span className="font-heading text-4xl font-semibold text-cta">{VARS.googleRating}</span>
                 <span className="leading-tight">
                   <Stars />
-                  <span className="block text-xs font-semibold text-textSecondary">
+                  <span className="block text-xs font-semibold text-onDarkMuted">
                     {google.reviewCount} Google reviews<span className="sr-only">, rated {VARS.googleRating} out of 5, checked {VARS.googleChecked}</span>
                   </span>
                 </span>
               </a>
             )}
-          </div>
-
-          <div className="relative z-10 order-3 mx-auto flex w-full max-w-[460px] flex-col gap-3 sm:flex-row lg:order-none lg:col-start-2 lg:row-start-2 lg:mr-0">
-            <p className="flex min-h-[64px] flex-1 items-center gap-3 rounded-2xl bg-surface px-3.5 py-2 text-text shadow-lift">
-              <span className="icon-tile !h-10 !w-10 !rounded-xl">
+            <p className="glass-dark flex min-h-[64px] flex-1 items-center gap-3 rounded-2xl px-4 py-2 text-onDark">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-onDark/15 text-cta">
                 <Icon name={hoursChip.icon} className="h-5 w-5" />
               </span>
               <span className="text-sm font-semibold leading-snug">
                 <HeroHoursChip hours={siteClinic.hours.days} timeZone={siteClinic.timezone} fallback={fill(hoursChip.text)} />
               </span>
             </p>
-            <NextSlotChip className="flex min-h-[64px] flex-1 animate-zoom-in items-center gap-3 rounded-2xl bg-surface px-3.5 py-2 shadow-lift transition-transform hover:-translate-y-1" />
+            <NextSlotChip className="flex min-h-[64px] flex-1 animate-zoom-in items-center gap-3 rounded-2xl bg-surface px-4 py-2 shadow-lift transition-transform hover:-translate-y-1" />
           </div>
         </div>
         <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-14 w-full text-background sm:h-20">

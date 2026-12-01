@@ -73,7 +73,7 @@ const ogSvg = svg(1200, 630,
   `<text x="380" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="600" fill="${c.onDark}">${esc(clinic.name.value.replace(' Dental Clinic', ''))}</text>` +
   `<text x="382" y="322" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="8" fill="${c.mint}">DENTAL CLINIC · TADEPALLI</text>` +
   `<rect x="382" y="352" width="120" height="6" rx="3" fill="${c.cta}"/>` +
-  `<text x="382" y="410" font-family="Arial, sans-serif" font-size="28" fill="${c.onDarkMuted}">${esc('Dr. Ramakanth, MDS · Pathur Road Cross, Tadepalle')}</text>` +
+  `<text x="382" y="410" font-family="Arial, sans-serif" font-size="28" fill="${c.onDarkMuted}">${esc('Dr. Ramakanth · Pathur Road Cross, Tadepalle')}</text>` +
   `<text x="382" y="458" font-family="Arial, sans-serif" font-size="26" fill="${c.onDark}">Check-ups · Root canals · Wisdom teeth · Implants · Braces</text>`);
 const ogMark = await sharp(markBuf).resize({ height: 230 }).png().toBuffer();
 await sharp(Buffer.from(ogSvg)).composite([{ input: ogMark, left: 90, top: 200 }]).png({ compressionLevel: 9 }).toFile(out('public/images/og.png'));

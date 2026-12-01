@@ -4,14 +4,14 @@
     "badge": "Dentist in Tadepalli · Pathur Road Cross",
     "titleLine1": "Dental care that",
     "titleLine2": "puts you at ease.",
-    "lead": "Sri Parvathi Dental Clinic is led by Dr. Ramakanth, MDS. Check-ups, root canals, wisdom teeth and smile care, explained before anything begins — open every day of the week.",
+    "lead": "Sri Parvathi Dental Clinic is led by Dr. Ramakanth. Check-ups, root canals, wisdom teeth and smile care, explained before anything begins — open every day of the week.",
     "primaryCta": "Book an appointment",
     "secondaryCta": {
       "label": "See treatments",
       "href": "/treatments"
     },
     "checks": [
-      "MDS-qualified dentist",
+      "Family dentistry",
       "Open 7 days",
       "Costs explained upfront"
     ],
@@ -24,7 +24,7 @@
       {
         "icon": "badge-check",
         "text": "Dr. Ramakanth",
-        "sub": "MDS, Lead Dentist",
+        "sub": "Lead Dentist",
         "kind": "static"
       },
       {
@@ -36,25 +36,25 @@
     ],
     "slides": [
       {
-        "image": "clinic-chair-tall",
+        "image": "clinic-chair",
         "label": "Treatment room"
       },
       {
-        "image": "clinic-reception-tall",
+        "image": "clinic-reception",
         "label": "Reception"
       },
       {
-        "image": "clinic-xray",
-        "label": "X-ray unit"
+        "image": "clinic-chair-wide",
+        "label": "Chairside"
       },
       {
-        "image": "clinic-seating",
+        "image": "clinic-lounge",
         "label": "Waiting area"
       }
     ]
   },
   "stats": {
-    "_note": "Only verifiable facts. The Google rating comes from clinic.json → google (dated); the rest is derived from the qualification and hours. Never add patient counts or years without the clinic's word.",
+    "_note": "Only verifiable facts. The Google rating comes from clinic.json → google (dated); the rest is derived from the services list and hours. Never add patient counts or years without the clinic's word.",
     "status": "approved",
     "items": [
       {
@@ -65,11 +65,11 @@
         "source": "clinic.json google"
       },
       {
-        "value": "MDS",
-        "label": "Qualified dentist",
-        "sub": "Master of Dental Surgery",
-        "icon": "badge-check",
-        "source": "doctors.json qualification (account owner)"
+        "value": "{{categoryCountNum}}",
+        "label": "Treatment areas",
+        "sub": "Check-ups to implants",
+        "icon": "layers",
+        "source": "services.json categories"
       },
       {
         "value": "7 days",
@@ -95,7 +95,7 @@
       "We believe a good dental visit starts with listening. You'll hear what we see, what your choices are and what each one costs — before a single instrument is picked up."
     ],
     "points": [
-      "Every consultation with Dr. Ramakanth, MDS",
+      "Every consultation with Dr. Ramakanth",
       "Sterilised instruments for every patient",
       "Clear treatment plans and costs upfront"
     ],

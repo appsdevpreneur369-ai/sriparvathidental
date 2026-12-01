@@ -71,7 +71,7 @@ export default function AboutPage() {
               {a.clinicHead.title} <DraftBadge status={headDoctor.status} onDark />
             </h2>
             <p className="mt-2 text-lg font-semibold text-mintOnDark">
-              {headDoctor.qualification} · {headDoctor.specialty}
+              {headDoctor.specialty}
             </p>
             <p className="mt-5 max-w-2xl text-lg text-onDark">{a.clinicHead.lead}</p>
             {headDoctor.bio.slice(0, 2).map((b) => (

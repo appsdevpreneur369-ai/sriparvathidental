@@ -87,6 +87,7 @@ def main():
     cid = public["id"]
     print(f"clinic {want['slug']}  id {cid}")
 
+    want_doctors = tenant.get("doctors", [])
     failures = []
 
     def step(label, status, body=None, ok=(200, 201, 204)):
@@ -125,7 +126,18 @@ def main():
             "themeTokens": want["themeTokens"],
             "whatsappNumber": want["whatsappNumber"],
             "socialLinks": want["socialLinks"],
+            "description": want["description"],
         }))
+
+        print("3b doctor record (no degree shown anywhere)")
+        status, doctors = call(base, "GET", f"/clinics/{cid}/doctors", token)
+        for doc in want_doctors if status == 200 else []:
+            match = next((d for d in doctors if (d.get("firstName") or "").lower() == doc["firstName"].lower()), None)
+            if not match:
+                print(f"  --   {doc['firstName']} not found, skipped")
+                continue
+            step(f"doctor {doc['firstName']}: specialization and profile text", *call(base, "PUT", f"/clinics/{cid}/doctors/{match['id']}", token, {
+                "lastName": doc["lastName"], "qualification": doc.get("qualification") or "", "specialization": doc["specialization"], "bio": doc["bio"]}))
 
         print("4 reminders")
         # Saving a settings row without a reminder time silently switches reminders off in core, so always keep one:

@@ -84,8 +84,7 @@ export function DoctorCard({ d, headingLevel: H = 'h3', className }: { d: Doctor
           </Link>{' '}
           <DraftBadge status={d.status} />
         </H>
-        <p className="mt-1 font-semibold text-primary">{d.qualification}</p>
-        <p className="text-[0.95rem] text-textSecondary">{d.specialty}</p>
+        <p className="mt-1 font-semibold text-primary">{d.specialty}</p>
         {d.experienceYears && (
           <p className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-mintSoft px-3 py-1 text-sm font-semibold text-primaryDeep">
             <Icon name="award" className="h-4 w-4" /> {d.experienceYears}+ years of experience
@@ -152,7 +151,7 @@ export function DoctorMini({ d }: { d: Doctor }) {
           {d.displayName}
         </Link>
         <p className="-mt-1 text-sm text-textSecondary">
-          {d.qualification} · {d.specialty}
+          {d.specialty}
         </p>
       </div>
     </div>
