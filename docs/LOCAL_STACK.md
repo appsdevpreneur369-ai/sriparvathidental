@@ -1,6 +1,6 @@
 # Local ClinicFlow stack (e2e and QA only)
 
-SPDC has no copy of ClinicFlow. Every role (super admin, clinic admin, doctor, patient) runs on **ClinicFlow core**, branded for SPDC through the Enterprise theme tokens in `tenant/sri-parvathi.json`. To test the website's booking and the branded portal end to end without touching staging, the scripts in `scripts/local-stack/` start a private, throwaway copy of core on this machine.
+SPDC has no copy of ClinicFlow. Every role (super admin, clinic admin, doctor, patient) runs on **ClinicFlow core**, set up for SPDC from `tenant/sri-parvathi.json` and put on Clinic Complete. To test the website's booking and the branded portal end to end without touching staging, the scripts in `scripts/local-stack/` start a private, throwaway copy of core on this machine.
 
 Everything lives in `.local-stack/`, which is gitignored and safe to delete at any time.
 
@@ -35,18 +35,34 @@ bash scripts/local-stack/stop.sh        # stops :3300, :3301, :8089 and the thro
 ## What `seed.mjs` does (through the real API, as the UI would)
 
 1. Runs core's tenant importer with `tenant/sri-parvathi.json`, which creates the clinic, owner, branch, doctor and theme tokens.
-2. Signs in as **super admin**, sets the clinic **ACTIVE** (new clinics start PENDING), maps the white-label host `spdc.localhost`, points the clinic logo and favicon at the site's `/brand/logo-mark.png` and `/icon.png` (core's upload endpoint needs GCS), and switches on the dental suite.
+2. Signs in as **super admin** (core now disables seeded passwords, so the seed re-enables the local one in this throwaway database), sets the clinic **ACTIVE**, points the logo at the site's `/brand/logo-mark.png`, and runs `scripts/staging/apply-plan.py` (bundle, switches, review link, reminders).
 3. Signs in as **clinic admin** and sets Dr. Ramakanth's slot length (20 min) and weekly schedule from `content/clinic.json` hours.
 4. Registers two test **patients** and books and completes sample visits, so the doctor and patient dashboards have data.
 5. Writes `.local-stack/test-logins.json` (local test logins, `.test` emails, never valid anywhere else) and `.local-stack/seed-report.json`.
 
 Re-running it is safe: existing records are detected and skipped.
 
+## Ports already in use
+
+Other ClinicFlow site projects use the same ports. Pick others and build the site to match:
+
+```bash
+export API_PORT=8097 SITE_PORT=3310 PORTAL_PORT=3311
+NEXT_PUBLIC_CLINICFLOW_API_URL=http://localhost:8097/api/v1 NEXT_PUBLIC_SITE_URL=http://localhost:3310 npm run build
+bash scripts/local-stack/start.sh --prod
+LOCAL_API_URL=http://localhost:8097/api/v1 LOCAL_SITE_URL=http://localhost:3310 node scripts/local-stack/seed.mjs
+```
+
+`stop.sh` only stops this project's own processes.
+
 ## Tests that use the stack
 
 ```bash
 node scripts/qa/e2e-booking.mjs http://localhost:3300 qa/e2e   # website booking: popup, live booking + OTP, fallbacks
 node scripts/qa/rbac-api.mjs http://localhost:8089/api/v1 qa/rbac   # role/tenant access matrix (8 roles, incl. another clinic)
+node scripts/qa/plan-features.mjs http://localhost:8089/api/v1      # Clinic Complete features, incl. the switch from Enterprise
+node scripts/qa/ui-features.mjs http://localhost:3300 qa/ui          # tour, gallery, search, symptom finder, enquiry, WhatsApp-off
+node scripts/qa/whatsapp-switch.mjs http://localhost:8089/api/v1     # WhatsApp switch against a fake gateway (see the script header)
 ```
 
 Results land in `qa/` (gitignored). The latest summary is in `docs/E2E_2026-10-20.md`.

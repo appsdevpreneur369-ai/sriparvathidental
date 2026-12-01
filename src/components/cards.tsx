@@ -17,7 +17,7 @@ export function TreatmentCard({ c, headingLevel: H = 'h3', priority, layout = 's
   const who = c.confirmSpecialist ? `First consultation with ${headDoctor.displayName}` : docs.join(' · ');
   if (layout === 'feature')
     return (
-      <Link href={`/treatments/${c.slug}`} className={cn('reveal group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-navy shadow-soft transition-shadow hover:shadow-lift', className)}>
+      <Link href={`/treatments/${c.slug}`} data-spotlight className={cn('reveal spotlight-over group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-navy shadow-soft transition-shadow hover:shadow-lift', className)}>
         <Image src={img.src} alt={img.alt} fill priority={priority} sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: img.objectPosition }} />
         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent" />
         <div className="on-dark relative p-6 sm:p-8">
@@ -35,10 +35,10 @@ export function TreatmentCard({ c, headingLevel: H = 'h3', priority, layout = 's
       </Link>
     );
   return (
-    <Link href={`/treatments/${c.slug}`} className={cn('reveal group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface p-2 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift', className)}>
+    <Link href={`/treatments/${c.slug}`} data-spotlight className={cn('reveal spotlight-over group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface p-2 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lift', className)}>
       <div className="relative aspect-[16/10] overflow-hidden rounded-[1.35rem]">
-        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} priority={priority} sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-        <span className="absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-surface/95 text-primary shadow-soft">
+        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} priority={priority} sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <span className="absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-surface/95 text-primary shadow-soft transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-onDark">
           <Icon name={c.icon} className="h-5 w-5" />
         </span>
       </div>

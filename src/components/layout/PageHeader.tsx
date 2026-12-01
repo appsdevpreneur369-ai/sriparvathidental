@@ -64,14 +64,14 @@ export function PageHeader({
               ))}
             </ol>
           </nav>
-          <h1 className="mt-2 max-w-3xl text-balance">
+          <h1 className="mt-2 max-w-3xl animate-fade-up text-balance">
             {title} {badge}
           </h1>
           {intro && <p className="lead mt-5 max-w-2xl">{intro}</p>}
           {children}
         </div>
         {image && (
-          <div className={cn('relative', FRAME[imageLayout])}>
+          <div className={cn('tilt group relative', FRAME[imageLayout])} data-tilt="6">
             <div aria-hidden="true" className="absolute -bottom-4 -left-4 h-full w-full rounded-blob bg-mint" />
             <div className="relative overflow-hidden rounded-blob shadow-lift">
               <Image
@@ -81,7 +81,7 @@ export function PageHeader({
                 height={image.height}
                 priority
                 sizes={SIZES[imageLayout]}
-                className={cn('w-full object-cover', ASPECT[imageLayout])}
+                className={cn('w-full object-cover transition-transform duration-700 group-hover:scale-105', ASPECT[imageLayout])}
                 style={{ objectPosition: image.objectPosition }}
               />
             </div>

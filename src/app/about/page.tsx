@@ -1,13 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookButton } from '@/components/booking/BookButton';
+import { ClinicTour } from '@/components/home/ClinicTour';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Icon } from '@/components/ui/Icon';
 import { Avatar, DraftBadge, SectionHead } from '@/components/ui/primitives';
-import { getImage, headDoctor, siteAbout, siteClinic, sitePages, sitePlan } from '@/lib/content';
+import { getImage, headDoctor, siteAbout, siteClinic, sitePages, sitePlan, siteTour, whatsappEnabled } from '@/lib/content';
 import { patientBenefits } from '@/lib/plan';
 import { pageMetadata } from '@/lib/seo';
 import { VARS } from '@/lib/vars';
+import { tourStops } from '@/lib/viewModels';
 
 const p = sitePages.about;
 export const metadata = pageMetadata({ path: '/about', title: p.title, description: p.description });
@@ -19,7 +21,7 @@ export default function AboutPage() {
   const google = siteClinic.google;
   return (
     <>
-      <PageHeader title={p.h1!} intro={p.intro} image={getImage('clinic-treatment-rooms')} imageLayout="wide" crumbs={[{ name: 'About', path: '/about' }]} badge={<DraftBadge status={a.status} />} />
+      <PageHeader title={p.h1!} intro={p.intro} image={getImage('clinic-reception')} imageLayout="wide" crumbs={[{ name: 'About', path: '/about' }]} badge={<DraftBadge status={a.status} />} />
 
       <section className="section">
         <div className="container-site grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
@@ -32,11 +34,20 @@ export default function AboutPage() {
               </p>
             ))}
           </div>
-          <figure className="relative">
+          <figure className="tilt relative" data-tilt="6">
             <div aria-hidden="true" className="absolute -right-4 -top-4 h-full w-full rounded-blob bg-mintSoft" />
             <Image src={story.src} alt={story.alt} width={story.width} height={story.height} sizes="(min-width:1024px) 40vw, 100vw" className="relative aspect-[4/3] w-full rounded-blob object-cover shadow-lift" style={{ objectPosition: story.objectPosition }} />
             <figcaption className="relative mt-3 text-xs text-textSecondary">{story.credit ? 'Representative photo.' : story.alt}</figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* ---------- Step inside ---------- */}
+      <section className="on-dark section relative overflow-hidden border-b border-onDark/10 bg-navy text-onDark" aria-labelledby="tour">
+        <div aria-hidden="true" className="bg-waves pointer-events-none absolute inset-0" />
+        <div className="container-site relative">
+          <SectionHead eyebrow={siteTour.eyebrow} title={siteTour.title} lead={siteTour.lead} id="tour" center onDark />
+          <ClinicTour stops={tourStops()} />
         </div>
       </section>
 
@@ -85,7 +96,7 @@ export default function AboutPage() {
           <SectionHead eyebrow="Our promise" title={a.values.title} />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {a.values.items.map((v) => (
-              <li key={v.title} className="reveal rounded-[1.5rem] border border-border bg-surface p-6 shadow-soft">
+              <li key={v.title} data-spotlight className="reveal spotlight rounded-[1.5rem] border border-border bg-surface p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <span className="icon-tile">
                   <Icon name={v.icon} />
                 </span>
@@ -126,7 +137,7 @@ export default function AboutPage() {
           <SectionHead eyebrow="Powered by ClinicFlow247" title={a.starterFeatures.title} lead={a.starterFeatures.lead} />
           <div>
             <ul className="grid gap-3">
-              {patientBenefits(sitePlan).map((b) => (
+              {patientBenefits(sitePlan, whatsappEnabled).map((b) => (
                 <li key={b} className="flex gap-3 rounded-2xl bg-surface px-4 py-3 shadow-soft">
                   <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={2.5} /> {b}
                 </li>

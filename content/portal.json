@@ -1,5 +1,5 @@
 {
-  "_note": "Links to this clinic's ClinicFlow247 pages (patient sign-in/registration, staff login, booking page). SPDC is on ENTERPRISE (white-label) from day one: once enterprise.subdomain is set, every link and redirect moves to https://<subdomain>.clinicflow247.com — the clinic-branded tenant app. The subdomain 'sriparvathi' was confirmed on 20 Oct 2026.",
+  "_note": "Links to this clinic's ClinicFlow247 pages (patient sign-in/registration, staff login, booking page). On Clinic Complete these are the standard clinicflow247.com/clinic/<slug> addresses carrying the clinic's own logo and colours. enterprise.subdomain is only used on the Enterprise plan; it is kept for a possible upgrade.",
   "status": "placeholder",
   "portalBaseUrl": "https://clinicflow247.com",
   "clinicSlug": "sri-parvathi-dental-clinic",

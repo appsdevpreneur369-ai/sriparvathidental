@@ -98,7 +98,11 @@ export function openStatusText(s: OpenStatus): string {
 export function todayHoursText(hours: DayHours[], timeZone: string, date = new Date()): string {
   const { day } = nowInZone(timeZone, date);
   const today = hours.find((h) => h.day === day);
-  if (today?.sessions.length) return `Open today ${formatSessions(today.sessions)}`;
+  if (today?.sessions.length) {
+    // After the day's last session, "Open today …" would mislead: say it is closed and when it next opens.
+    const status = openStatus(hours, timeZone, date);
+    return !status.open && !status.nextOpen?.isToday ? openStatusText(status) : `Open today ${formatSessions(today.sessions)}`;
+  }
   const idx = DAYS.indexOf(day);
   for (let i = 1; i <= 7; i++) {
     const d = DAYS[(idx + i) % 7];

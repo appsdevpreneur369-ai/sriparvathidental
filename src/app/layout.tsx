@@ -5,13 +5,17 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Logo } from '@/components/layout/Logo';
 import { MobileActionBar } from '@/components/layout/MobileActionBar';
+import { QuickFind } from '@/components/layout/QuickFind';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { OpenStatus } from '@/components/ui/OpenStatus';
+import { PointerEffects } from '@/components/ui/PointerEffects';
 import { RevealObserver } from '@/components/ui/RevealObserver';
+import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { bookingClientConfig } from '@/lib/booking/clientConfig';
 import { siteBrand, siteClinic, siteNav, sitePages } from '@/lib/content';
 import { clinicJsonLd } from '@/lib/jsonld';
-import { channels, generalWhatsappHref, portal } from '@/lib/links';
+import { channels, directionsHref, generalWhatsappHref, portal } from '@/lib/links';
+import { siteSearchEntries } from '@/lib/siteSearch';
 import { NOINDEX, SITE_URL } from '@/lib/site';
 import { fontClassNames, themeCss } from '@/lib/theme';
 import { fullAddress } from '@/lib/vars';
@@ -55,14 +59,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             whatsappHref={generalWhatsappHref}
             topLine={fullAddress}
             status={<OpenStatus hours={siteClinic.hours.days} timeZone={siteClinic.timezone} />}
+            search={<QuickFind entries={siteSearchEntries()} />}
           />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           <Footer />
-          <MobileActionBar callHref={channels.call?.href ?? null} whatsappHref={generalWhatsappHref} />
+          <MobileActionBar callHref={channels.call?.href ?? null} whatsappHref={generalWhatsappHref} directionsHref={directionsHref} />
         </BookingProvider>
         <RevealObserver />
+        <PointerEffects />
+        <ScrollProgress />
       </body>
     </html>
   );

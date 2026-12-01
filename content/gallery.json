@@ -1,18 +1,77 @@
 {
-  "_note": "Gallery. clinic-* are the clinic's OWN photos (supplied 20 Oct 2026): captioned plainly, and the only ones that may appear in gallery JSON-LD. Everything else is a representative stock photo, captioned as such, with Indian faces across age groups (owner's request, 20 Oct 2026). Never present stock images as the clinic's own rooms or staff.",
+  "_note": "Gallery: the clinic's OWN photos only (supplied 1 Dec 2026). clinic-* are the only photos that may appear in gallery JSON-LD. Never present a stock image as the clinic's own rooms or staff.",
   "status": "placeholder",
-  "intro": "The first photos are our clinic at Pathur Road Cross. The rest are representative photos until we take more of our own.",
-  "categories": ["Clinic", "Care", "Smiles"],
+  "intro": "Real photos from our clinic at Pathur Road Cross. Tap any photo to see it full size.",
+  "categories": [
+    "Treatment rooms",
+    "Equipment & hygiene",
+    "Reception & waiting"
+  ],
   "items": [
-    { "image": "clinic-treatment-rooms", "caption": "Our two treatment rooms", "category": "Clinic" },
-    { "image": "clinic-waiting-area", "caption": "Our waiting area", "category": "Clinic" },
-    { "image": "smile-grandparents", "caption": "Care for every generation (representative photo)", "category": "Smiles" },
-    { "image": "treat-general", "caption": "Routine check-up (representative photo)", "category": "Care" },
-    { "image": "smile-young-woman", "caption": "A confident smile (representative photo)", "category": "Smiles" },
-    { "image": "treat-kids", "caption": "Good habits start young (representative photo)", "category": "Care" },
-    { "image": "smile-teen", "caption": "Smiles in the teenage years (representative photo)", "category": "Smiles" },
-    { "image": "smile-elder", "caption": "Healthy smiles at any age (representative photo)", "category": "Smiles" },
-    { "image": "space-toothbrushes", "caption": "Everyday care starts at home (representative photo)", "category": "Care" },
-    { "image": "smile-family", "caption": "Dental care for the whole family (representative photo)", "category": "Smiles" }
+    {
+      "image": "clinic-chair",
+      "caption": "Treatment room",
+      "category": "Treatment rooms"
+    },
+    {
+      "image": "clinic-reception",
+      "caption": "Reception desk",
+      "category": "Reception & waiting"
+    },
+    {
+      "image": "clinic-xray",
+      "caption": "Dental X-ray unit",
+      "category": "Equipment & hygiene"
+    },
+    {
+      "image": "clinic-chair-tall",
+      "caption": "Chair, light and monitor",
+      "category": "Treatment rooms"
+    },
+    {
+      "image": "clinic-waiting",
+      "caption": "Waiting area by the entrance",
+      "category": "Reception & waiting"
+    },
+    {
+      "image": "clinic-sterilisation",
+      "caption": "Sterilisation corner",
+      "category": "Equipment & hygiene"
+    },
+    {
+      "image": "clinic-second-room",
+      "caption": "Second treatment area",
+      "category": "Treatment rooms"
+    },
+    {
+      "image": "clinic-seating",
+      "caption": "Seating for families",
+      "category": "Reception & waiting"
+    },
+    {
+      "image": "clinic-chair-wide",
+      "caption": "A wider look at the treatment room",
+      "category": "Treatment rooms"
+    },
+    {
+      "image": "clinic-chair-side",
+      "caption": "Instrument arm, side view",
+      "category": "Equipment & hygiene"
+    },
+    {
+      "image": "clinic-lounge",
+      "caption": "Beside the reception desk",
+      "category": "Reception & waiting"
+    },
+    {
+      "image": "clinic-reception-tall",
+      "caption": "Welcome desk",
+      "category": "Reception & waiting"
+    },
+    {
+      "image": "clinic-art",
+      "caption": "A little art on display",
+      "category": "Reception & waiting"
+    }
   ]
 }

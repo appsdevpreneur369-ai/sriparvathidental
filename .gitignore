@@ -57,3 +57,12 @@ docs/seo-reports/**/*.report.json
 
 # python
 __pycache__/
+
+# Raw clinic photos stay on the owner's machine: this repository is public and some show a payment QR code.
+# The cleaned copies are committed in public/images/photos (npm run photos).
+/images/*.jpeg
+/images/*.jpg
+/images/*.png
+
+# Patches against the private ClinicFlow core are never published here.
+/docs/core-patches/

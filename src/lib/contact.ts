@@ -7,7 +7,7 @@ const REAL_EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 export type ContactChannels = {
   /** tel: href, or null while the phone is a placeholder */
   call: { href: string; display: string } | null;
-  /** wa.me digits (no +), or null while WhatsApp is a placeholder */
+  /** wa.me digits (no +), or null while WhatsApp is switched off or a placeholder */
   whatsapp: { digits: string; display: string } | null;
   /** mailto: href, or null while the email is a placeholder */
   email: { href: string; display: string } | null;
@@ -15,9 +15,10 @@ export type ContactChannels = {
 
 type ContactInput = Pick<Clinic, 'phone' | 'whatsapp' | 'email'>;
 
-export function contactChannels(c: ContactInput): ContactChannels {
+/** @param whatsappEnabled content/features.json → whatsapp.enabled (false hides every WhatsApp surface). */
+export function contactChannels(c: ContactInput, whatsappEnabled: boolean): ContactChannels {
   const phoneOk = c.phone.status === 'approved' && REAL_IN_MOBILE.test(c.phone.e164);
-  const waOk = c.whatsapp.status === 'approved' && REAL_IN_MOBILE.test(c.whatsapp.e164);
+  const waOk = whatsappEnabled && c.whatsapp.status === 'approved' && REAL_IN_MOBILE.test(c.whatsapp.e164);
   const emailOk = c.email.status === 'approved' && REAL_EMAIL.test(c.email.value);
   return {
     call: phoneOk ? { href: `tel:${c.phone.e164}`, display: c.phone.display } : null,

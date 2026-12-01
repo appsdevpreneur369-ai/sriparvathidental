@@ -6,7 +6,7 @@ export type Entry = { path: string; priority: number; changefreq: 'weekly' | 'mo
 export function sitemapEntries(): Entry[] {
   const img = (id: string) => ({ src: getImage(id).src, caption: getImage(id).alt });
   return [
-    { path: '/', priority: 1, changefreq: 'weekly', images: [img(siteHome.hero.image), img('og')] },
+    { path: '/', priority: 1, changefreq: 'weekly', images: [...siteHome.hero.slides.map((s) => img(s.image)), img('og')] },
     { path: '/treatments', priority: 0.9, changefreq: 'monthly' },
     ...categories.map((c) => ({ path: `/treatments/${c.slug}`, priority: 0.8, changefreq: 'monthly' as const })),
     { path: '/doctors', priority: 0.8, changefreq: 'monthly' },

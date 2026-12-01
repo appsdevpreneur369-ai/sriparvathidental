@@ -1,10 +1,12 @@
+import Image from 'next/image';
 import { BookButton } from '@/components/booking/BookButton';
+import { EnquiryForm } from '@/components/contact/EnquiryForm';
 import { MapFacade } from '@/components/contact/MapFacade';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Icon, WhatsAppIcon } from '@/components/ui/Icon';
 import { OpenStatus } from '@/components/ui/OpenStatus';
-import { DraftBadge } from '@/components/ui/primitives';
-import { siteClinic, sitePages } from '@/lib/content';
+import { DraftBadge, SectionHead } from '@/components/ui/primitives';
+import { getImage, siteClinic, siteHome, sitePages } from '@/lib/content';
 import { DAY_LABEL, formatSessions } from '@/lib/hours';
 import { channels, directionsHref, generalWhatsappHref, mapEmbedSrc, mapsApproximate } from '@/lib/links';
 import { pageMetadata } from '@/lib/seo';
@@ -22,9 +24,10 @@ const WAYFINDING = [
 
 export default function ContactPage() {
   const c = siteClinic;
+  const waiting = getImage('clinic-lounge');
   return (
     <>
-      <PageHeader title={p.h1!} intro={p.intro} crumbs={[{ name: 'Contact', path: '/contact' }]}>
+      <PageHeader title={p.h1!} intro={p.intro} image={getImage('clinic-reception')} crumbs={[{ name: 'Contact', path: '/contact' }]}>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={directionsHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
             <Icon name="navigation" className="h-4 w-4" /> Get directions
@@ -138,6 +141,18 @@ export default function ContactPage() {
               </ol>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="ask" className="section scroll-mt-24 border-t border-border bg-surfaceAlt" aria-labelledby="ask-title">
+        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <div>
+            <SectionHead eyebrow={siteHome.enquiry.eyebrow} title={siteHome.enquiry.title} lead={siteHome.enquiry.lead} id="ask-title" />
+            <figure className="tilt group relative hidden overflow-hidden rounded-[2rem] shadow-lift lg:block" data-tilt="5">
+              <Image src={waiting.src} alt={waiting.alt} width={waiting.width} height={waiting.height} sizes="(min-width:1024px) 45vw, 0px" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: waiting.objectPosition }} />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-navy/80 px-4 py-1.5 text-sm font-semibold text-onDark">Our waiting area</figcaption>
+            </figure>
+          </div>
+          <EnquiryForm topics={['Appointment', 'Fees', 'Treatment advice']} />
         </div>
       </section>
     </>

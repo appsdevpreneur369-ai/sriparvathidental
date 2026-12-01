@@ -2,6 +2,7 @@
 // for every role through the real API — the same calls the ClinicFlow UI makes. Never point this at staging/production.
 //
 //   node scripts/local-stack/seed.mjs            (idempotent: safe to re-run)
+//   Other ports: LOCAL_API_URL=http://localhost:8097/api/v1 LOCAL_SITE_URL=http://localhost:3310 node scripts/local-stack/seed.mjs
 //
 // Writes .local-stack/test-logins.json (gitignored) and .local-stack/seed-report.json.
 import { execFileSync } from 'node:child_process';
@@ -21,7 +22,6 @@ const LOGINS = {
   patient: { email: 'ravi.teja@spdc.test', password: 'SpdcPatient@2026', firstName: 'Ravi', lastName: 'Teja', phone: '9000000001' },
   patient2: { email: 'sravani.k@spdc.test', password: 'SpdcPatient@2026', firstName: 'Sravani', lastName: 'Kolli', phone: '9000000002' },
 };
-const LOCAL_DOMAIN = 'spdc.localhost'; // white-label host for the local portal: http://spdc.localhost:3301
 
 const report = [];
 const log = (step, ok, detail = '') => {
@@ -57,11 +57,21 @@ const addDays = (ymd, n) => {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 };
 
+// ---------- 0. Local seeded accounts ----------
+// Core V109 disables every seeded password. For THIS throwaway database only (localhost, .local-stack/pgdata), give the
+// local super admin and the demo clinic used for tenant-isolation tests their test password back.
+if ((await call('POST', '/auth/login', null, { email: 'admin@demohealth.com', password: 'Clinic@123' })).status !== 200) {
+  const psql = path.join(process.env.PG_BIN || 'C:/Program Files/PostgreSQL/18/bin', 'psql.exe');
+  const emails = [LOGINS.superAdmin.email, 'admin@demohealth.com', 'dr.sharma@demohealth.com'].map((e) => `'${e}'`).join(',');
+  const sql = `UPDATE app_users SET password_hash = substring(password_hash from 18) WHERE email IN (${emails}) AND password_hash LIKE 'SEED-INVALIDATED:%'`;
+  const out = execFileSync(psql, ['-h', 'localhost', '-p', process.env.PG_PORT || '55433', '-U', 'postgres', '-d', 'clinic_flow', '-c', sql], { encoding: 'utf8' });
+  log('local seeded accounts re-enabled (throwaway database)', /UPDATE [1-9]/.test(out), out.trim());
+}
+
 // ---------- 1. Tenant onboarding through the core importer (exported copy, unchanged) ----------
 const tenant = JSON.parse(fs.readFileSync(path.join(root, 'tenant', 'sri-parvathi.json'), 'utf8'));
 const local = structuredClone(tenant);
-local._note = 'LOCAL ONLY variant of tenant/sri-parvathi.json written by scripts/local-stack/seed.mjs (test passwords + local domain).';
-local.clinic.customDomain = LOCAL_DOMAIN;
+local._note = 'LOCAL ONLY variant of tenant/sri-parvathi.json written by scripts/local-stack/seed.mjs (test passwords).';
 local.owner = { ...local.owner, email: LOGINS.clinicAdmin.email, password: LOGINS.clinicAdmin.password, firstName: LOGINS.clinicAdmin.firstName, lastName: LOGINS.clinicAdmin.lastName };
 local.doctors[0] = { ...local.doctors[0], email: LOGINS.doctor.email, password: LOGINS.doctor.password };
 const localTenantFile = path.join(stack, 'tenant.local.json');
@@ -82,18 +92,15 @@ const clinic = (Array.isArray(clinics) ? clinics : clinics.content).find((c) => 
 if (!clinic) throw new Error('SPDC clinic not found after import');
 const clinicId = clinic.id;
 
-// ---------- 2. Super admin: activate (the importer leaves new clinics PENDING) ----------
-// Logo + favicon: core's upload-image endpoint writes to GCS (none locally), so point the URLs at the site's own copies.
+// ---------- 2. Super admin: activate (the importer leaves new clinics PENDING), then switch on the plan ----------
+// Logo: core's upload-image endpoint writes to GCS (none locally), so point the URL at the site's own copy.
 const SITE = process.env.LOCAL_SITE_URL || 'http://localhost:3300';
-must(
-  await call('PUT', `/clinics/${clinicId}`, sa, { name: tenant.clinic.name, status: 'ACTIVE', customDomain: LOCAL_DOMAIN, logoUrl: `${SITE}/brand/logo-mark.png`, faviconUrl: `${SITE}/icon.png` }),
-  'activate clinic',
-  200,
-);
-log('super admin: clinic ACTIVE + local white-label domain + logo/favicon', true, `${clinicId} → ${LOCAL_DOMAIN}`);
-// Dental workflow (treatment plans, estimates, walk-in tokens) is a per-clinic switch, in no plan by default.
-must(await call('PATCH', `/clinics/${clinicId}/features`, sa, { overrides: { dental_suite: true } }), 'dental suite', 200);
-log('super admin: dental suite switched on for the clinic', true);
+must(await call('PUT', `/clinics/${clinicId}`, sa, { name: tenant.clinic.name, status: 'ACTIVE', logoUrl: `${SITE}/brand/logo-mark.png` }), 'activate clinic', 200);
+log('super admin: clinic ACTIVE + logo', true, clinicId);
+// Same script that runs on staging: bundle, feature switches (incl. WhatsApp), review link, reminders.
+const plan = execFileSync('python', ['-I', path.join(root, 'scripts', 'staging', 'apply-plan.py'), '--admin-email', LOGINS.superAdmin.email, '--base-url', API, '--skip-images'],
+  { encoding: 'utf8', env: { ...process.env, SPDC_ADMIN_PASSWORD: LOGINS.superAdmin.password } });
+log('super admin: plan applied (apply-plan.py)', /All checks passed/.test(plan), plan.split('\n').filter((l) => /^before|PASS|FAIL/.test(l.trim())).join(' | ').slice(0, 900));
 
 // ---------- 3. Clinic admin: doctor duration + weekly schedule from content (clinic hours) ----------
 const admin = await login(LOGINS.clinicAdmin.email, LOGINS.clinicAdmin.password);
@@ -228,7 +235,7 @@ if (mine.length >= 2) {
 // ---------- 6. Write logins + report ----------
 fs.writeFileSync(
   path.join(stack, 'test-logins.json'),
-  JSON.stringify({ _note: 'LOCAL ONLY test logins for the throwaway database in .local-stack. Never valid anywhere else.', portal: 'http://spdc.localhost:3301', site: 'http://localhost:3300', clinicId, branchId, doctorId, logins: LOGINS }, null, 2),
+  JSON.stringify({ _note: 'LOCAL ONLY test logins for the throwaway database in .local-stack. Never valid anywhere else.', site: SITE, api: API, clinicId, branchId, doctorId, logins: LOGINS }, null, 2),
 );
 fs.writeFileSync(path.join(stack, 'seed-report.json'), JSON.stringify({ at: new Date().toISOString(), api: API, report }, null, 2));
 const failed = report.filter((r) => !r.ok).length;

@@ -22,14 +22,14 @@ We do not use advertising or tracking cookies on this website.
 
 - To book, confirm, remind you of and manage your appointments.
 - To provide dental care and keep your treatment records, prescriptions and invoices.
-- To contact you about your appointment by SMS, WhatsApp, phone or email, as you agreed when booking.
+- To contact you about your appointment by {{contactMethods}}, as you agreed when booking.
 - To meet legal and regulatory obligations.
 
 We never sell your data.
 
 ## Who processes it
 
-Appointments, patient records and reminders are managed on **ClinicFlow247**, our clinic software provider, which processes data on our behalf and stores it securely. *(Data-storage location to be confirmed with ClinicFlow247 before publishing.)* Messages are sent through the provider's SMS, WhatsApp and email services.
+Appointments, patient records and reminders are managed on **ClinicFlow247**, our clinic software provider, which processes data on our behalf and stores it securely. *(Data-storage location to be confirmed with ClinicFlow247 before publishing.)* Messages are sent through the provider's {{messageServices}} services.
 
 ## How long we keep it
 

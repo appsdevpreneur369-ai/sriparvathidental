@@ -270,7 +270,7 @@ export class ClinicFlowBookingService extends ContentBackedService {
         lastName,
         phone: req.phone,
         otp: req.otp,
-        email: req.email.trim(),
+        email: req.email.trim() || undefined, // empty after "Book without email"
         doctorId: doc.id,
         branchId: req.branchId,
         date: req.date,

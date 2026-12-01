@@ -1,0 +1,6 @@
+{
+  "_note": "Feature switches. whatsapp.enabled is THE switch for WhatsApp (owner, 1 Dec 2026: keep disabled until told). false = no WhatsApp buttons, links, booking fallback or copy on the website, and the ClinicFlow clinic override whatsapp=false (npm run tenant + scripts/staging/apply-plan.py). To turn it on: see docs/WHATSAPP.md.",
+  "whatsapp": {
+    "enabled": false
+  }
+}

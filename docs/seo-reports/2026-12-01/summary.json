@@ -1,0 +1,164 @@
+{
+  "base": "http://localhost:3310",
+  "date": "2026-12-01T19:08:08.906Z",
+  "rows": [
+    {
+      "form": "mobile",
+      "path": "/",
+      "performance": 74,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.8 s",
+      "cls": "0",
+      "tbt": "530 ms",
+      "failing": [
+        "largest-contentful-paint (3.8 s)",
+        "total-blocking-time (530 ms)"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/gallery",
+      "performance": 85,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "4.1 s",
+      "cls": "0",
+      "tbt": "100 ms",
+      "failing": [
+        "largest-contentful-paint (4.1 s)"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/contact",
+      "performance": 89,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.2 s",
+      "cls": "0",
+      "tbt": "210 ms",
+      "failing": [
+        "largest-contentful-paint (3.2 s)",
+        "total-blocking-time (210 ms)"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/treatments/root-canal-treatment",
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.2 s",
+      "cls": "0.037",
+      "tbt": "50 ms",
+      "failing": [
+        "largest-contentful-paint (3.2 s)"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/about",
+      "performance": 90,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.4 s",
+      "cls": "0",
+      "tbt": "90 ms",
+      "failing": [
+        "largest-contentful-paint (3.4 s)"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/book",
+      "performance": 90,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.2 s",
+      "cls": "0",
+      "tbt": "150 ms",
+      "failing": [
+        "largest-contentful-paint (3.2 s)"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0.021",
+      "tbt": "0 ms",
+      "failing": []
+    },
+    {
+      "form": "desktop",
+      "path": "/gallery",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.1 s",
+      "cls": "0.004",
+      "tbt": "0 ms",
+      "failing": []
+    },
+    {
+      "form": "desktop",
+      "path": "/contact",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "cls": "0.004",
+      "tbt": "0 ms",
+      "failing": []
+    },
+    {
+      "form": "desktop",
+      "path": "/treatments/root-canal-treatment",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "cls": "0.004",
+      "tbt": "0 ms",
+      "failing": []
+    },
+    {
+      "form": "desktop",
+      "path": "/about",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "cls": "0.004",
+      "tbt": "0 ms",
+      "failing": []
+    },
+    {
+      "form": "desktop",
+      "path": "/book",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0.009",
+      "tbt": "0 ms",
+      "failing": []
+    }
+  ]
+}

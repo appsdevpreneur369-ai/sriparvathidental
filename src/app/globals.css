@@ -49,7 +49,9 @@
   .card { @apply rounded-brand border border-border bg-surface shadow-soft; }
   .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 font-body text-[0.97rem] font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
   /* Main call to action: warm gold with navy text (8.1:1). */
-  .btn-cta { @apply btn bg-cta text-ctaInk shadow-glow hover:-translate-y-0.5 hover:bg-ctaHover; }
+  .btn-cta { @apply btn relative overflow-hidden bg-cta text-ctaInk shadow-glow hover:-translate-y-0.5 hover:bg-ctaHover; }
+  .btn-cta::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgb(var(--c-onDark) / 0.55) 50%, transparent 70%); transform: translateX(-130%); }
+  .btn-cta:hover::after { transform: translateX(130%); transition: transform .7s ease; }
   .btn-primary { @apply btn bg-primary text-onDark hover:bg-primaryHover; }
   .btn-ghost { @apply btn border-2 border-primary/30 bg-surface text-primaryDeep hover:border-primary hover:bg-tint; }
   .btn-dark-ghost { @apply btn border-2 border-onDark/30 text-onDark hover:border-onDark hover:bg-onDark/10; }
@@ -78,6 +80,29 @@
   .prose-site blockquote { @apply my-8 rounded-2xl border-l-4 border-cta bg-mintSoft px-5 py-4 text-[0.95rem] text-text; }
   .prose-site blockquote p { @apply mb-0; }
   .prose-site em { @apply text-primaryDeep; }
+
+  /* Clinic photo that opens the viewer: slow zoom, light sweep, caption slides up. Captions stay visible on touch. */
+  .photo-tile { @apply relative block overflow-hidden rounded-[1.5rem] bg-navy text-left shadow-soft; transition: box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+  .photo-tile:hover, .photo-tile:focus-visible { @apply shadow-lift; transform: translateY(-4px); }
+  .photo-tile-img { transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
+  .photo-tile:hover .photo-tile-img, .photo-tile:focus-visible .photo-tile-img { transform: scale(1.09); filter: saturate(1.14) brightness(1.04); }
+  .photo-tile::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgb(var(--c-onDark) / 0.35) 50%, transparent 65%); transform: translateX(-130%); }
+  .photo-tile:hover::after, .photo-tile:focus-visible::after { transform: translateX(130%); transition: transform .85s ease; }
+  .photo-tile-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--c-navy) / 0.82), rgb(var(--c-navy) / 0.05) 50%, transparent); opacity: 0; transition: opacity .35s ease; }
+  .photo-tile-caption { @apply absolute inset-x-4 bottom-3 font-heading text-[1.02rem] font-semibold leading-snug text-onDark; opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+  .photo-tile-zoom { @apply absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-surface text-primaryDeep shadow-soft; opacity: 0; transform: scale(.6) rotate(-45deg); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+  .photo-tile:hover :is(.photo-tile-veil, .photo-tile-caption, .photo-tile-zoom), .photo-tile:focus-visible :is(.photo-tile-veil, .photo-tile-caption, .photo-tile-zoom) { opacity: 1; transform: none; }
+  @media (hover: none) {
+    .photo-tile-veil, .photo-tile-caption { opacity: 1; transform: none; }
+  }
+
+  /* Hotspots on the clinic-tour photos: a 44px target around a pulsing numbered dot. */
+  .hotspot { @apply absolute z-10 flex h-11 w-11 items-center justify-center rounded-full; transform: translate(-50%, -50%); }
+  .hotspot-dot { @apply relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-onDark bg-primary text-xs font-bold text-onDark shadow-lift transition-transform duration-300; }
+  .hotspot-dot::before { content: ''; position: absolute; inset: -2px; border-radius: 9999px; border: 2px solid rgb(var(--c-cta)); animation: hotspot-ping 2.2s cubic-bezier(0, 0, .2, 1) infinite; animation-delay: inherit; }
+  .hotspot:hover .hotspot-dot, .hotspot[aria-pressed='true'] .hotspot-dot { @apply bg-cta text-ctaInk; transform: scale(1.22); }
+  .hotspot-tip { @apply pointer-events-none absolute z-20 whitespace-nowrap rounded-full bg-surface px-3 py-1 text-xs font-bold text-text shadow-lift; animation: fade-in .25s ease-out both; }
+  @keyframes hotspot-ping { 0% { transform: scale(1); opacity: .9; } 75%, 100% { transform: scale(2); opacity: 0; } }
 }
 
 @layer utilities {
@@ -92,6 +117,27 @@
   .bg-grid { background-image: linear-gradient(rgb(var(--c-primary) / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-primary) / 0.07) 1px, transparent 1px); background-size: 32px 32px; }
   .text-balance { text-wrap: balance; }
   .italic-accent { font-style: italic; font-weight: 500; }
+  /* Off-screen home sections are laid out only as they approach (much less work on phones). */
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+  /* Headline accent: a slow gold-to-mint shimmer (dark hero only). */
+  .gradient-accent { background-image: linear-gradient(100deg, rgb(var(--c-cta)) 20%, rgb(var(--c-mint)) 45%, rgb(var(--c-cta)) 70%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (min-width: 1024px) { .gradient-accent { animation: shimmer 6s linear 2; } }
+  .glass-dark { background: rgb(var(--c-onDark) / 0.08); border: 1px solid rgb(var(--c-onDark) / 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  /* Cursor-following glow (PointerEffects sets --mx/--my). */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-mint) / 0.45), transparent 70%); opacity: 0; transition: opacity .3s ease; }
+  .spotlight:hover::before { opacity: 1; }
+  .spotlight-over::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 5; pointer-events: none; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-mint) / 0.22), transparent 70%); opacity: 0; transition: opacity .3s ease; }
+  .spotlight-over:hover::after { opacity: 1; }
+  /* Gentle 3D tip towards the cursor (PointerEffects sets --rx/--ry). */
+  .tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+  .marquee-mask { mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+    .marquee-copy { display: none; }
+    .marquee-mask { mask-image: none; -webkit-mask-image: none; }
+  }
   .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
   .js-reveal .reveal.is-visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; } }

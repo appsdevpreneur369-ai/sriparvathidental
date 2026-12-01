@@ -51,6 +51,8 @@ const CODE_KINDS: Record<string, BookingErrorKind> = {
   OTP_EXPIRED: 'otpInvalid',
   // guest-book creates a patient login; an email that already has one is refused (found in local e2e, 30 Sep 2026).
   AUTH_EMAIL_ALREADY_EXISTS: 'emailTaken',
+  // newer core: the email belongs to an account on a different mobile (or to staff); the visitor may book without it.
+  GUEST_EMAIL_HAS_ACCOUNT: 'emailTaken',
 };
 
 export class BookingError extends Error {

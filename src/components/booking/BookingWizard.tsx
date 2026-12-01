@@ -21,7 +21,7 @@ const ERRORS: Record<string, string> = {
   server: 'The booking system had a problem. Please try again in a moment.',
   request: 'Something in the request was not accepted. Please check your details.',
   slotTaken: 'Sorry — that time was just taken. Please choose another time.',
-  emailTaken: 'This email already has a patient account. Sign in on the patient portal to book, or use a different email.',
+  emailTaken: 'This email already has a patient account. Sign in to book, or book without your email.',
   conflict: 'The booking system could not accept this booking. Please check your details or choose another time.',
   otpInvalid: 'That code is not correct or has expired. Check the SMS or ask for a new code.',
   notFound: 'Online booking is not available for this doctor right now.',
@@ -57,6 +57,7 @@ export function BookingWizard({ config, prefill = {}, onBooked, headingLevel = '
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<BookingResult | null>(null);
+  const [emailConflict, setEmailConflict] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Health check + fallback once per wizard.
@@ -81,6 +82,7 @@ export function BookingWizard({ config, prefill = {}, onBooked, headingLevel = '
 
   const go = useCallback((s: Step) => {
     setError(null);
+    setEmailConflict(false);
     setStep(s);
     requestAnimationFrame(() => headingRef.current?.focus());
   }, []);
@@ -167,26 +169,28 @@ export function BookingWizard({ config, prefill = {}, onBooked, headingLevel = '
     }
   }
 
-  async function finish() {
+  async function finish(withoutEmail = false) {
     if (!service) return;
-    const r = await service.book(request());
+    const req = request();
+    const r = await service.book(withoutEmail ? { ...req, email: '' } : req);
     setResult(r);
     if (r.kind === 'booked') onBooked?.();
     go('done');
   }
 
-  async function confirmOtp() {
+  async function confirmOtp(withoutEmail = false) {
     if (!service || !(await service.verifyOtp(phone10!, otp))) return setError('Enter the 6-digit code from the SMS.');
     setBusy(true);
     setError(null);
     try {
-      await finish();
+      await finish(withoutEmail);
     } catch (e) {
       const kind = e instanceof BookingError ? e.kind : 'network';
       setError(ERRORS[kind]);
       if (kind === 'emailTaken') {
-        go('details');
-        setError(ERRORS.emailTaken);
+        // The code is still good: stay here and let the visitor sign in, or book with the mobile number alone.
+        setError(null);
+        setEmailConflict(true);
       }
       if (kind === 'slotTaken' && date) {
         setSlot(null);
@@ -530,9 +534,24 @@ export function BookingWizard({ config, prefill = {}, onBooked, headingLevel = '
               {resendIn > 0 ? `Resend code in ${resendIn}s` : 'Resend code'}
             </button>
           </div>
-          <button type="submit" className="btn-cta mt-4 w-full sm:w-auto" disabled={busy || !isSixDigitOtp(otp)}>
-            {busy && <Icon name="loader" className="h-4 w-4 animate-spin" />} Confirm appointment
-          </button>
+          {emailConflict ? (
+            <div role="alert" className="mt-5 rounded-2xl border border-primary/30 bg-mintSoft p-4">
+              <p className="font-semibold text-text">{ERRORS.emailTaken}</p>
+              <p className="mt-1 text-sm text-textSecondary">Without the email, the clinic reaches you on your mobile number.</p>
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                <a className="btn-cta" href={config.portal.login}>
+                  <Icon name="log-in" className="h-4 w-4" /> Sign in to book
+                </a>
+                <button type="button" className="btn-ghost" onClick={() => confirmOtp(true)} disabled={busy}>
+                  {busy && <Icon name="loader" className="h-4 w-4 animate-spin" />} Book without email
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button type="submit" className="btn-cta mt-4 w-full sm:w-auto" disabled={busy || !isSixDigitOtp(otp)}>
+              {busy && <Icon name="loader" className="h-4 w-4 animate-spin" />} Confirm appointment
+            </button>
+          )}
         </form>
       )}
 

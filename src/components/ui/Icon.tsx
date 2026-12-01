@@ -2,7 +2,7 @@ import {
   Activity, AlignCenter, Anchor, ArrowRight, ArrowUpRight, Award, BadgeCheck, HeartPulse, Users, Calendar, CalendarCheck, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight,
   CircleAlert, CircleDashed, ClipboardCheck, Clock, Download, Droplet, ExternalLink, Eye, HandHeart, IndianRupee, Info, Layers, Leaf,
   LoaderCircle, LogIn, Mail, MapPin, Menu, MessageCircle, Navigation, Phone, Puzzle, Scissors, ShieldCheck, Siren, Smile, Snowflake,
-  Sparkle, Sparkles, Stethoscope, TriangleAlert, UserPlus, Wind, X, Zap, type LucideIcon,
+  Sparkle, Sparkles, Stethoscope, TriangleAlert, UserPlus, Wind, X, Zap, ArrowUp, Camera, Maximize2, Pause, Play, Search, Send, Star, type LucideIcon,
 } from 'lucide-react';
 
 // Content refers to icons by kebab-case name. Unknown names fall back to a sparkle.
@@ -16,7 +16,8 @@ const ICONS: Record<string, LucideIcon> = {
   'log-in': LogIn, mail: Mail, 'map-pin': MapPin, menu: Menu, 'message-circle': MessageCircle, navigation: Navigation,
   phone: Phone, puzzle: Puzzle, scissors: Scissors, 'shield-check': ShieldCheck, siren: Siren, smile: Smile,
   snowflake: Snowflake, sparkle: Sparkle, sparkles: Sparkles, stethoscope: Stethoscope, 'triangle-alert': TriangleAlert,
-  'user-plus': UserPlus, wind: Wind, x: X, zap: Zap,
+  'user-plus': UserPlus, wind: Wind, x: X, zap: Zap, 'arrow-up': ArrowUp, camera: Camera, maximize: Maximize2, pause: Pause, play: Play, search: Search,
+  send: Send, star: Star,
 };
 
 export function Icon({ name, className = 'h-5 w-5', strokeWidth = 1.8 }: { name: string; className?: string; strokeWidth?: number }) {

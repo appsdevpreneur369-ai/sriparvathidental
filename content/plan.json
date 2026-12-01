@@ -1,4 +1,5 @@
 {
-  "_note": "ClinicFlow247 plan this clinic is on (src/lib/plan.ts gates website promises by it). SPDC signed up for ENTERPRISE (white label) on 20 Oct 2026.",
-  "plan": "enterprise"
+  "_note": "ClinicFlow247 plan this clinic is on (src/lib/plan.ts gates website promises by it). SPDC chose CLINIC COMPLETE (owner, 1 Dec 2026; replaces Enterprise of 20 Oct). volumeBand = appointments a month: small (up to 100), growing (101-300), busy (301-600; adds full analytics).",
+  "plan": "clinic_complete",
+  "volumeBand": "small"
 }

@@ -98,16 +98,16 @@ describe('resolveBookingService (stubbed network)', () => {
 
 describe('contact placeholder rule', () => {
   it('approved phone → call; approved WhatsApp (same number) → wa.me link; placeholder email → no mailto', () => {
-    const ch = contactChannels(content.clinic);
+    const ch = contactChannels(content.clinic, true);
     expect(ch.call?.href).toBe('tel:+917893936489');
     expect(ch.whatsapp?.digits).toBe('917893936489');
     expect(ch.email).toBeNull();
-    const unconfirmed = contactChannels({ ...content.clinic, whatsapp: { ...content.clinic.whatsapp, status: 'placeholder' } });
+    const unconfirmed = contactChannels({ ...content.clinic, whatsapp: { ...content.clinic.whatsapp, status: 'placeholder' } }, true);
     expect(unconfirmed.whatsapp).toBeNull();
   });
   it('placeholder or fake-looking numbers never become links', () => {
     const fake = { ...content.clinic, phone: { status: 'placeholder', display: '+91 XXXXX XXXXX', e164: '+91XXXXXXXXXX' }, whatsapp: { status: 'approved', display: 'x', e164: '+91XXXXXXXXXX' } };
-    const ch = contactChannels(fake);
+    const ch = contactChannels(fake, true);
     expect(ch.call).toBeNull();
     expect(ch.whatsapp).toBeNull();
   });
@@ -171,6 +171,7 @@ describe('API error mapping', () => {
   };
   it('email already registered is its own error, not "slot taken" (found in local e2e)', async () => {
     expect(await kindOf(409, 'AUTH_EMAIL_ALREADY_EXISTS')).toBe('emailTaken');
+    expect(await kindOf(409, 'GUEST_EMAIL_HAS_ACCOUNT')).toBe('emailTaken');
   });
   it('only real slot codes (or a bare 409) mean slot taken; unknown 409 codes are a generic conflict', async () => {
     expect(await kindOf(409, 'APPOINTMENT_SLOT_NOT_AVAILABLE')).toBe('slotTaken');

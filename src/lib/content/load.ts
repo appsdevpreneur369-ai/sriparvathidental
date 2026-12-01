@@ -1,8 +1,8 @@
 // Pure content parsing + cross-reference checks (no fs, no server-only) so unit tests can run them on fixtures.
 import type { z } from 'zod';
 import {
-  AboutSchema, BookingSchema, BrandSchema, ClinicSchema, DoctorsFileSchema, EmergencySchema, FaqsSchema, GallerySchema,
-  HomeSchema, ImagesSchema, NavigationSchema, PagesSchema, PlanSchema, PortalSchema, RoutingSchema, ServicesSchema, SocialSchema,
+  AboutSchema, BookingSchema, BrandSchema, ClinicSchema, DoctorsFileSchema, EmergencySchema, FaqsSchema, FeaturesSchema, GallerySchema,
+  HomeSchema, ImagesSchema, NavigationSchema, PagesSchema, PlanSchema, PortalSchema, RoutingSchema, ServicesSchema, SocialSchema, TourSchema,
 } from './schemas';
 
 export class ContentError extends Error {
@@ -39,6 +39,8 @@ export const FILES = {
   'images.json': ImagesSchema,
   'navigation.json': NavigationSchema,
   'pages.json': PagesSchema,
+  'features.json': FeaturesSchema,
+  'tour.json': TourSchema,
 } as const;
 
 type Files = typeof FILES;
@@ -88,7 +90,15 @@ export function checkReferences(c: SiteContent, articleRefs: { slug: string; ima
   const b = c['booking.json'];
   need(doctorIds.has(b.defaultDoctor), `booking.json: unknown defaultDoctor "${b.defaultDoctor}"`);
   for (const id of b.generalOption.doctors) need(doctorIds.has(id), `booking.json generalOption: unknown doctor "${id}"`);
-  need(imageIds.has(c['home.json'].hero.image), `home.json hero: image "${c['home.json'].hero.image}" not in images.json`);
+  // The hero, tour and hygiene panels present "our clinic": only the clinic's own photos (no stock credit) may appear.
+  const ownOnly = (id: string, where: string) => {
+    need(imageIds.has(id), `${where}: image "${id}" not in images.json`);
+    need(!c['images.json'].images[id]?.credit, `${where}: image "${id}" is a stock photo; use the clinic's own`);
+  };
+  for (const sl of c['home.json'].hero.slides) ownOnly(sl.image, 'home.json hero');
+  ownOnly(c['home.json'].hygiene.image, 'home.json hygiene');
+  for (const t of c['tour.json'].stops) ownOnly(t.image, `tour.json ${t.id}`);
+  need(new Set(c['tour.json'].stops.map((t) => t.id)).size === c['tour.json'].stops.length, 'tour.json: duplicate stop id');
   need(imageIds.has(c['about.json'].story.image), `about.json story: image not in images.json`);
   need(imageIds.has(c['home.json'].about.image), `home.json about: image not in images.json`);
   for (const cat of c['services.json'].categories) need(imageIds.has(cat.image), `services.json ${cat.slug}: image "${cat.image}" not in images.json`);

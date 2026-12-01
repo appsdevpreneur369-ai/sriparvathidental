@@ -13,6 +13,7 @@
     "brand": "node scripts/generate-brand-assets.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run contrast && npm run build",
     "tenant": "node scripts/build-tenant.mjs",
+    "photos": "node scripts/build-clinic-photos.mjs",
     "images": "node scripts/build-image-variants.mjs",
     "prebuild": "node scripts/build-image-variants.mjs"
   },

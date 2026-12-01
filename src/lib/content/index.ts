@@ -7,6 +7,7 @@ import clinic from '@content/clinic.json';
 import doctors from '@content/doctors.json';
 import emergency from '@content/emergency.json';
 import faqs from '@content/faqs.json';
+import features from '@content/features.json';
 import gallery from '@content/gallery.json';
 import home from '@content/home.json';
 import images from '@content/images.json';
@@ -17,6 +18,7 @@ import portal from '@content/portal.json';
 import routing from '@content/routing.json';
 import services from '@content/services.json';
 import social from '@content/social.json';
+import tour from '@content/tour.json';
 import { checkReferences, ContentError, parseAll } from './load';
 import { articles } from './markdown';
 
@@ -24,7 +26,7 @@ const content = parseAll({
   'clinic.json': clinic, 'brand.json': brand, 'plan.json': plan, 'portal.json': portal, 'social.json': social,
   'doctors.json': doctors, 'services.json': services, 'routing.json': routing, 'booking.json': booking,
   'home.json': home, 'about.json': about, 'faqs.json': faqs, 'emergency.json': emergency, 'gallery.json': gallery,
-  'images.json': images, 'navigation.json': navigation, 'pages.json': pages,
+  'images.json': images, 'navigation.json': navigation, 'pages.json': pages, 'features.json': features, 'tour.json': tour,
 });
 const articleProblems = checkReferences(content, articles.map((a) => a.meta));
 if (articleProblems.length) throw new ContentError('education', articleProblems.join('; '));
@@ -32,6 +34,9 @@ if (articleProblems.length) throw new ContentError('education', articleProblems.
 export const siteClinic = content['clinic.json'];
 export const siteBrand = content['brand.json'];
 export const sitePlan = content['plan.json'].plan;
+export const siteVolumeBand = content['plan.json'].volumeBand;
+export const whatsappEnabled = content['features.json'].whatsapp.enabled;
+export const siteTour = content['tour.json'];
 export const sitePortal = content['portal.json'];
 export const siteSocial = content['social.json'];
 export const doctorsFile = content['doctors.json'];

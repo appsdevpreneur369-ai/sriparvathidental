@@ -1,15 +1,105 @@
 {
-  "_note": "'How can we help?' symptom chips on the home page and the first step of the booking wizard. Each problem routes to doctor ids from doctors.json and links to a treatment category. With one dentist today, everything routes to Dr. Ramakanth; add doctors here when the clinic's team is confirmed (PENDING_ITEMS.md).",
+  "_note": "'How can we help?' symptom chips on the home page and the first step of the booking wizard. Each problem routes to doctor ids from doctors.json and links to a treatment category. With one dentist today, everything routes to Dr. Ramakanth; add doctors here when the clinic's team is confirmed (PENDING_ITEMS.md). hint = one cautious sentence shown in the home symptom finder (never a diagnosis); soon = suggest calling rather than waiting.",
   "status": "placeholder",
   "problems": [
-    { "id": "toothache", "label": "Toothache or throbbing pain", "icon": "zap", "doctors": ["ramakanth"], "category": "root-canal-treatment" },
-    { "id": "wisdom-tooth", "label": "Pain at the back of the jaw", "icon": "scissors", "doctors": ["ramakanth"], "category": "tooth-extraction" },
-    { "id": "sensitivity", "label": "Teeth sting with cold or sweets", "icon": "snowflake", "doctors": ["ramakanth"], "category": "general-dentistry" },
-    { "id": "bleeding-gums", "label": "Gums bleed when brushing", "icon": "droplet", "doctors": ["ramakanth"], "category": "gum-treatment" },
-    { "id": "broken-tooth", "label": "Chipped or broken tooth", "icon": "puzzle", "doctors": ["ramakanth"], "category": "crowns-bridges" },
-    { "id": "missing-teeth", "label": "Gap from a missing tooth", "icon": "circle-dashed", "doctors": ["ramakanth"], "category": "dental-implants" },
-    { "id": "child-check", "label": "Check-up for my child", "icon": "smile", "doctors": ["ramakanth"], "category": "kids-dentistry" },
-    { "id": "crooked-teeth", "label": "Crooked or crowded teeth", "icon": "align-center", "doctors": ["ramakanth"], "category": "braces-aligners" },
-    { "id": "stained-teeth", "label": "Yellow or stained teeth", "icon": "sparkles", "doctors": ["ramakanth"], "category": "cosmetic-dentistry" }
+    {
+      "id": "toothache",
+      "label": "Toothache or throbbing pain",
+      "icon": "zap",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "root-canal-treatment",
+      "hint": "Throbbing or lingering pain often means the inside of the tooth needs checking.",
+      "soon": true
+    },
+    {
+      "id": "wisdom-tooth",
+      "label": "Pain at the back of the jaw",
+      "icon": "scissors",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "tooth-extraction",
+      "hint": "Pain at the back of the jaw can come from a wisdom tooth. An examination and X-ray help decide what to do.",
+      "soon": true
+    },
+    {
+      "id": "sensitivity",
+      "label": "Teeth sting with cold or sweets",
+      "icon": "snowflake",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "general-dentistry",
+      "hint": "Sensitivity to cold or sweets has several causes, from enamel wear to decay.",
+      "soon": false
+    },
+    {
+      "id": "bleeding-gums",
+      "label": "Gums bleed when brushing",
+      "icon": "droplet",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "gum-treatment",
+      "hint": "Bleeding while brushing is a common early sign of gum trouble and is worth a check.",
+      "soon": false
+    },
+    {
+      "id": "broken-tooth",
+      "label": "Chipped or broken tooth",
+      "icon": "puzzle",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "crowns-bridges",
+      "hint": "A broken tooth is best seen early, before it chips further or starts to hurt.",
+      "soon": true
+    },
+    {
+      "id": "missing-teeth",
+      "label": "Gap from a missing tooth",
+      "icon": "circle-dashed",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "dental-implants",
+      "hint": "There are several ways to fill a gap. We compare them with you after an examination.",
+      "soon": false
+    },
+    {
+      "id": "child-check",
+      "label": "Check-up for my child",
+      "icon": "smile",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "kids-dentistry",
+      "hint": "Short, friendly visits help children get comfortable with the dentist.",
+      "soon": false
+    },
+    {
+      "id": "crooked-teeth",
+      "label": "Crooked or crowded teeth",
+      "icon": "align-center",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "braces-aligners",
+      "hint": "Alignment options depend on age, bite and gum health, so we start with an assessment.",
+      "soon": false
+    },
+    {
+      "id": "stained-teeth",
+      "label": "Yellow or stained teeth",
+      "icon": "sparkles",
+      "doctors": [
+        "ramakanth"
+      ],
+      "category": "cosmetic-dentistry",
+      "hint": "Some stains lift with cleaning; others need whitening. We check which yours are first.",
+      "soon": false
+    }
   ]
 }

@@ -5,9 +5,16 @@ import { buildRedirects, portalBase, portalUrl } from '@/lib/site-redirects.mjs'
 import { content } from './fixtures';
 
 describe('plan gating', () => {
-  it('the clinic is on ENTERPRISE (white-label) from sign-up, 20 Oct 2026', async () => {
-    const plan = (await import('../content/plan.json')).default.plan;
-    expect(plan).toBe('enterprise');
+  it('the clinic is on Clinic Complete (owner, 1 Dec 2026)', async () => {
+    const plan = (await import('../content/plan.json')).default;
+    expect(plan.plan).toBe('clinic_complete');
+    expect(plan.volumeBand).toBe('small');
+  });
+  it('Clinic Complete = website + booking & reminders + review booster, and nothing white-label', () => {
+    for (const f of ['onlineBooking', 'digitalPrescriptions', 'emailReminders', 'whatsappReminders', 'smsReminders', 'clinicWebsite', 'enquiryForm', 'portalGallery', 'analyticsBasic', 'reviewRequests'] as const)
+      expect(hasFeature('clinic_complete', f), f).toBe(true);
+    for (const f of ['analytics', 'noShowAlerts', 'winBackCampaigns', 'waitlist', 'brandedPortal', 'customSubdomain', 'customAppointmentFields', 'dedicatedOnboarding'] as const)
+      expect(hasFeature('clinic_complete', f), f).toBe(false);
   });
   it('starter has exactly the promised features and none of the Pro/Enterprise ones', () => {
     for (const f of ['onlineBooking', 'liveQueue', 'digitalPrescriptions', 'emailReminders', 'whatsappReminders', 'smsReminders'] as const) expect(hasFeature('starter', f)).toBe(true);
@@ -15,9 +22,16 @@ describe('plan gating', () => {
       expect(hasFeature('starter', f)).toBe(false);
   });
   it('the site never lists a benefit the plan lacks', () => {
-    expect(patientBenefits('starter').join()).not.toMatch(/waitlist/i);
-    expect(patientBenefits('enterprise').join()).toMatch(/waitlist/i);
-    expect(patientBenefits('free').join()).not.toMatch(/WhatsApp|SMS|Email/);
+    expect(patientBenefits('starter', true).join()).not.toMatch(/waitlist/i);
+    expect(patientBenefits('clinic_complete', true).join()).not.toMatch(/waitlist/i);
+    expect(patientBenefits('clinic_complete', true).join()).toMatch(/feedback/i);
+    expect(patientBenefits('enterprise', true).join()).toMatch(/waitlist/i);
+    expect(patientBenefits('free', true).join()).not.toMatch(/WhatsApp|SMS|Email/);
+  });
+  it('WhatsApp is only promised while the switch is on', () => {
+    expect(patientBenefits('clinic_complete', false).join()).not.toMatch(/WhatsApp/);
+    expect(patientBenefits('clinic_complete').join()).not.toMatch(/WhatsApp/);
+    expect(patientBenefits('clinic_complete', true).join()).toMatch(/WhatsApp/);
   });
 });
 
@@ -40,6 +54,10 @@ describe('portal links + redirects', () => {
     } finally {
       delete process.env.NEXT_PUBLIC_PORTAL_BASE_URL;
     }
+  });
+  it('Clinic Complete uses the hosted clinicflow247.com clinic pages, never the white-label subdomain', () => {
+    expect(portalUrl(portal, 'clinic_complete', 'login')).toBe('https://clinicflow247.com/clinic/sri-parvathi-dental-clinic/login');
+    expect(portalBase({ ...portal, enterprise: { subdomain: 'sriparvathi' } }, 'clinic_complete')).toBe('https://clinicflow247.com');
   });
   it('serves /login, /register, /clinic/:slug/* and alias redirects', () => {
     const r = buildRedirects({ portal, plan: 'starter', doctors: [] });
@@ -75,6 +93,10 @@ describe('hours (Asia/Kolkata)', () => {
     expect(todayHoursText(days, 'Asia/Kolkata', new Date('2026-10-11T06:00:00Z'))).toBe('Open today 10:00 AM – 2:00 PM'); // Sun 11:30 IST
     const wedClosed = days.map((d: { day: string }) => (d.day === 'wednesday' ? { ...d, sessions: [] } : d));
     expect(todayHoursText(wedClosed, 'Asia/Kolkata', new Date('2026-10-07T06:00:00Z'))).toBe('Closed today · Opens Thursday 9:30 AM');
+  });
+  it('hero chip after closing time says closed, not "Open today"', () => {
+    expect(todayHoursText(days, 'Asia/Kolkata', new Date('2026-10-05T17:30:00Z'))).toBe('Closed · opens tomorrow 9:30 AM'); // Mon 23:00 IST
+    expect(todayHoursText(days, 'Asia/Kolkata', new Date('2026-10-05T15:30:00Z'))).toBe('Open today 9:30 AM – 9:30 PM'); // Mon 21:00 IST
   });
   it('open / before opening / late evening / Sunday afternoon', () => {
     expect(at('2026-10-05T05:00:00Z')).toEqual({ open: true, closesAt: '21:30' }); // Mon 10:30 IST

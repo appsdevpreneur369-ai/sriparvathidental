@@ -1,0 +1,165 @@
+{
+  "_note": "Interactive walk-through on the home and About pages. Photos are the clinic's own; hotspot x/y are percentages of the photo. Describe only what is visible in the photo.",
+  "status": "placeholder",
+  "eyebrow": "Look around",
+  "title": "Step inside before you visit",
+  "lead": "Choose a room, then tap the glowing dots to see what each thing is.",
+  "stops": [
+    {
+      "id": "reception",
+      "label": "Reception",
+      "image": "clinic-reception",
+      "title": "Your first stop",
+      "text": "Tell us your name at the desk and settle in.",
+      "hotspots": [
+        {
+          "x": 55,
+          "y": 71,
+          "label": "Reception desk",
+          "text": "Check in here and ask any question about your visit."
+        },
+        {
+          "x": 31,
+          "y": 46,
+          "label": "Gum health chart",
+          "text": "A desk chart showing the stages of gum disease."
+        },
+        {
+          "x": 12,
+          "y": 54,
+          "label": "Drinking water",
+          "text": "A water dispenser for patients and families."
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting area",
+      "image": "clinic-waiting",
+      "title": "A place to sit",
+      "text": "Seating on the first floor, beside the entrance and balcony.",
+      "hotspots": [
+        {
+          "x": 76,
+          "y": 79,
+          "label": "Seating",
+          "text": "Rows of chairs for patients and the people who come with them."
+        },
+        {
+          "x": 43,
+          "y": 40,
+          "label": "Entrance",
+          "text": "The way in from the first-floor balcony."
+        },
+        {
+          "x": 93,
+          "y": 30,
+          "label": "Root canal picture",
+          "text": "A cut-away picture of a tooth that helps explain root canal treatment."
+        }
+      ]
+    },
+    {
+      "id": "treatment",
+      "label": "Treatment room",
+      "image": "clinic-chair",
+      "title": "Where treatment happens",
+      "text": "A reclining dental chair with everything within reach.",
+      "hotspots": [
+        {
+          "x": 72,
+          "y": 64,
+          "label": "Dental chair",
+          "text": "Reclines so you can rest comfortably during treatment."
+        },
+        {
+          "x": 37,
+          "y": 8,
+          "label": "Operating light",
+          "text": "A focused lamp so the dentist can see clearly."
+        },
+        {
+          "x": 66,
+          "y": 20,
+          "label": "Chairside monitor",
+          "text": "A screen mounted beside the chair."
+        },
+        {
+          "x": 45,
+          "y": 66,
+          "label": "Dentist's stool",
+          "text": "An adjustable seat for working close to the chair."
+        }
+      ]
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "image": "clinic-xray",
+      "title": "Seeing below the surface",
+      "text": "A wall-mounted dental X-ray unit helps check what the eye cannot.",
+      "hotspots": [
+        {
+          "x": 56,
+          "y": 32,
+          "label": "X-ray head",
+          "text": "Positioned beside the tooth being checked."
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "label": "X-ray control",
+          "text": "The wall control for the unit."
+        }
+      ]
+    },
+    {
+      "id": "sterilisation",
+      "label": "Sterilisation",
+      "image": "clinic-sterilisation",
+      "title": "Clean instruments",
+      "text": "Our sterilisation corner, with its own counter.",
+      "hotspots": [
+        {
+          "x": 62,
+          "y": 49,
+          "label": "Autoclave",
+          "text": "A steam steriliser for dental instruments."
+        },
+        {
+          "x": 37,
+          "y": 35,
+          "label": "UV chamber",
+          "text": "A cabinet that holds instruments under ultraviolet light."
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "label": "Second room",
+      "image": "clinic-second-room",
+      "title": "A second treatment area",
+      "text": "Another chair, with storage cabinets close by.",
+      "hotspots": [
+        {
+          "x": 47,
+          "y": 48,
+          "label": "Dental chair",
+          "text": "A second chair for treatment."
+        },
+        {
+          "x": 30,
+          "y": 70,
+          "label": "Instrument cabinet",
+          "text": "Closed, glass-front storage."
+        },
+        {
+          "x": 86,
+          "y": 60,
+          "label": "Work counter",
+          "text": "Where materials are prepared."
+        }
+      ]
+    }
+  ]
+}

@@ -1,22 +1,31 @@
-// ClinicFlow247 plan → features, mirrored from D:\ClinicFlow\clinicflow-frontend\src\components\landing\pricingData.ts
-// (read-only source of truth, checked 2026-09-30). Plain JS so next.config.mjs can import it too.
-// Only features that change something on THIS website are gated here; the rest are listed for documentation.
+// ClinicFlow247 plan → features. Plain JS so next.config.mjs can import it too.
+// Sources (read-only): the legacy tiers from clinicflow-frontend pricingData.ts; the modular bundle "Clinic Complete"
+// from clinicflow-api plan/catalog/{Bundle,ProductModule}.java + plan/service/PlanService.java (checked 1 Dec 2026):
+//   WEBSITE            clinic website, gallery, maps, enquiry form, own logo and colours
+//   BOOKING_REMINDERS  online booking, confirmation + reminder (WhatsApp, SMS fallback), digital prescriptions, basic analytics
+//   REVIEW_BOOSTER     thank-you, Google review request, one review reminder
+// Not in Clinic Complete: white-label, hosted subdomain, own domain (add-on), no-show nudges, win-back campaigns.
+// Full analytics only at the 'busy' volume band. Only features that change something on THIS website are gated.
 
-/** @typedef {'free'|'starter'|'pro'|'enterprise'} Plan */
+/** @typedef {'free'|'starter'|'pro'|'clinic_complete'|'enterprise'} Plan */
+
+const ALL = /** @type {Plan[]} */ (['free', 'starter', 'pro', 'clinic_complete', 'enterprise']);
+const PAID = /** @type {Plan[]} */ (['starter', 'pro', 'clinic_complete', 'enterprise']);
 
 /** @type {Record<string, Plan[]>} feature → plans that include it */
 export const FEATURE_PLANS = {
-  // Starter and above (what this clinic has today)
-  onlineBooking: ['free', 'starter', 'pro', 'enterprise'],
-  liveQueue: ['free', 'starter', 'pro', 'enterprise'],
-  digitalPrescriptions: ['free', 'starter', 'pro', 'enterprise'],
-  emailReminders: ['starter', 'pro', 'enterprise'],
-  whatsappReminders: ['starter', 'pro', 'enterprise'],
-  smsReminders: ['starter', 'pro', 'enterprise'],
-  // Pro and above — NOT on Starter
-  portalGallery: ['pro', 'enterprise'],
+  onlineBooking: ALL,
+  digitalPrescriptions: ALL,
+  liveQueue: ALL,
+  emailReminders: PAID,
+  whatsappReminders: PAID,
+  smsReminders: PAID,
+  clinicWebsite: PAID,
+  enquiryForm: PAID,
+  analyticsBasic: PAID,
+  portalGallery: ['pro', 'clinic_complete', 'enterprise'],
+  reviewRequests: ['pro', 'clinic_complete', 'enterprise'],
   analytics: ['pro', 'enterprise'],
-  reviewRequests: ['pro', 'enterprise'],
   noShowAlerts: ['pro', 'enterprise'],
   winBackCampaigns: ['pro', 'enterprise'],
   waitlist: ['pro', 'enterprise'],

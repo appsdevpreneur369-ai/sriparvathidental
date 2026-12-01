@@ -16,7 +16,7 @@ The content is general information about dental health and the clinic's services
 
 ## Online booking
 
-- An appointment is confirmed only when you see a confirmation on screen or receive one by SMS, WhatsApp or email. A request sent when online booking is unavailable is a request, not a confirmed appointment.
+- An appointment is confirmed only when you see a confirmation on screen or receive one by {{confirmationChannels}}. A request sent when online booking is unavailable is a request, not a confirmed appointment.
 - Please give correct details. You may need to verify your mobile number with a one-time code.
 - If you cannot attend, cancel or reschedule from your patient account or by calling the clinic, as early as you can.
 - The clinic may need to move an appointment in an emergency; we will contact you if that happens.

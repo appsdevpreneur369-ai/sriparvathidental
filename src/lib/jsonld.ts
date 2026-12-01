@@ -38,8 +38,8 @@ export function clinicJsonLd() {
     description: siteClinic.description.value,
     url: absoluteUrl('/'),
     logo: { '@type': 'ImageObject', url: absoluteUrl(logo.src), width: logo.width, height: logo.height },
-    // Only the clinic's own imagery represents the business: the OG card until real clinic photos exist.
-    image: [absoluteUrl(getImage('og').src)],
+    // Only the clinic's own imagery represents the business (never stock).
+    image: ['og', 'clinic-chair', 'clinic-reception', 'clinic-waiting'].map((id) => absoluteUrl(getImage(id).src)),
     ...(channels.call ? { telephone: channels.call.href.slice(4) } : {}),
     ...(channels.email ? { email: channels.email.display } : {}),
     address: postalAddress(),

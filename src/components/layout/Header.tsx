@@ -13,9 +13,9 @@ type Item = { label: string; href: string };
  * top on scroll. Active page = mint pill. Below xl the navigation moves into a full-height sheet.
  */
 export function Header({
-  logo, items, signInHref, registerHref, callHref, callDisplay, whatsappHref, topLine, status,
+  logo, items, signInHref, registerHref, callHref, callDisplay, whatsappHref, topLine, status, search,
 }: {
-  logo: ReactNode; items: Item[]; signInHref: string; registerHref: string; callHref: string | null; callDisplay: string | null; whatsappHref: string | null; topLine: string; status: ReactNode;
+  search: ReactNode; logo: ReactNode; items: Item[]; signInHref: string; registerHref: string; callHref: string | null; callDisplay: string | null; whatsappHref: string | null; topLine: string; status: ReactNode;
 }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -87,9 +87,10 @@ export function Header({
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {search}
             {callHref && (
-              <a href={callHref} aria-label={`Call ${callDisplay}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-tint text-primary hover:bg-mintSoft md:hidden">
+              <a href={callHref} aria-label={`Call ${callDisplay}`} className="hidden h-11 w-11 items-center justify-center rounded-full bg-tint text-primary hover:bg-mintSoft xs:inline-flex md:hidden">
                 <Icon name="phone" className="h-5 w-5" />
               </a>
             )}

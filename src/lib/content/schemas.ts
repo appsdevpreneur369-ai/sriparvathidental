@@ -93,8 +93,37 @@ export const BrandSchema = z.object({
   wordmark: z.object({ primary: z.string(), secondary: z.string() }),
 });
 
-export const PLANS = ['free', 'starter', 'pro', 'enterprise'] as const;
-export const PlanSchema = z.object({ _note: Note, plan: z.enum(PLANS) });
+export const PLANS = ['free', 'starter', 'pro', 'clinic_complete', 'enterprise'] as const;
+export const VOLUME_BANDS = ['small', 'growing', 'busy'] as const;
+/** volumeBand only matters on Clinic Complete (monthly appointments; 'busy' adds full analytics in core). */
+export const PlanSchema = z.object({ _note: Note, plan: z.enum(PLANS), volumeBand: z.enum(VOLUME_BANDS).default('small') });
+
+export const FeaturesSchema = z.object({
+  _note: Note,
+  /** The single WhatsApp switch: website buttons/copy and the ClinicFlow clinic override. */
+  whatsapp: z.object({ enabled: z.boolean() }),
+});
+
+const Percent = z.number().min(0).max(100);
+export const TourSchema = z.object({
+  _note: Note,
+  status: Status,
+  eyebrow: z.string(),
+  title: z.string(),
+  lead: z.string(),
+  stops: z
+    .array(
+      z.object({
+        id: slug,
+        label: z.string().min(1),
+        image: z.string().min(1),
+        title: z.string().min(1),
+        text: z.string().min(1),
+        hotspots: z.array(z.object({ x: Percent, y: Percent, label: z.string().min(1), text: z.string().min(1) })),
+      }),
+    )
+    .min(1),
+});
 
 export const PortalSchema = z.object({
   _note: Note,
@@ -183,7 +212,9 @@ export const ServicesSchema = z.object({ _note: Note, priceNote: z.string(), cat
 export const RoutingSchema = z.object({
   _note: Note,
   status: Status,
-  problems: z.array(z.object({ id: slug, label: z.string(), icon: z.string(), doctors: z.array(slug).min(1), category: slug })),
+  problems: z.array(
+    z.object({ id: slug, label: z.string(), icon: z.string(), doctors: z.array(slug).min(1), category: slug, hint: z.string().min(1), soon: z.boolean() }),
+  ),
 });
 
 const PopupSchema = z.object({
@@ -225,7 +256,10 @@ const IconItem = z.object({ icon: z.string(), title: z.string(), text: z.string(
 export const HomeSchema = z.object({
   status: Status,
   hero: z.object({
-    badge: z.string(), titleLine1: z.string(), titleLine2: z.string(), lead: z.string(), image: z.string(), primaryCta: z.string(),
+    badge: z.string(), titleLine1: z.string(), titleLine2: z.string(), lead: z.string(), primaryCta: z.string(),
+    /** The clinic's own photos in the hero showcase; the first one is the largest contentful paint. */
+    slides: z.array(z.object({ image: z.string(), label: z.string() })).min(1).max(6),
+   
     secondaryCta: z.object({ label: z.string(), href: sitePath }), checks: z.array(z.string()), chips: z.array(Chip),
   }),
   stats: z.object({
@@ -244,6 +278,9 @@ export const HomeSchema = z.object({
   steps: Head.extend({ items: z.array(IconItem) }),
   booking: z.object({ stepsTitle: z.string(), steps: z.array(z.object({ title: z.string(), text: z.string() })) }),
   gallery: Head,
+  hygiene: Head.extend({ image: z.string(), points: z.array(IconItem).min(1) }),
+  enquiry: Head,
+  review: z.object({ title: z.string(), lead: z.string(), button: z.string() }),
   education: Head,
   faq: Head,
   visit: Head,

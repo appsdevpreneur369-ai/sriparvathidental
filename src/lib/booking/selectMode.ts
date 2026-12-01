@@ -21,6 +21,6 @@ export function selectMode(preferred: BookingMode, health: HealthReport, whatsap
     if (h?.ok) return { mode, reasons };
     reasons.push(`${mode} unavailable: ${h?.reason ?? 'not checked'}`);
   }
-  if (!whatsappAvailable) reasons.push('whatsapp disabled: clinic WhatsApp number is a placeholder');
+  if (!whatsappAvailable) reasons.push('whatsapp disabled: switched off, or the clinic WhatsApp number is a placeholder');
   return { mode: 'unavailable', reasons };
 }

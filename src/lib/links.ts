@@ -1,10 +1,10 @@
 // Resolved links (server-side): contact channels with the placeholder rule, portal URLs, maps.
 import 'server-only';
-import { siteBooking, siteClinic, sitePlan, sitePortal } from './content';
+import { siteBooking, siteClinic, sitePlan, sitePortal, whatsappEnabled } from './content';
 import { contactChannels, fillTemplate, whatsappLink } from './contact';
 import { portalUrl } from './site-redirects.mjs';
 
-export const channels = contactChannels(siteClinic);
+export const channels = contactChannels(siteClinic, whatsappEnabled);
 
 export const generalWhatsappHref = channels.whatsapp
   ? whatsappLink(channels.whatsapp.digits, fillTemplate(siteBooking.generalWhatsappMessage, { clinic: siteClinic.shortName }))

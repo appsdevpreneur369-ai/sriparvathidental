@@ -12,19 +12,22 @@ Every record carries `"status": "approved" | "placeholder"`. With `NEXT_PUBLIC_S
 
 | I want to change… | File | Notes |
 | --- | --- | --- |
-| Phone | `content/clinic.json` → `phone` | **+91 78939 36489**, the same number as WhatsApp (owner, 20 Oct 2026). `e164` must be `+91` plus a 10-digit mobile. The Google listing still shows 089546 56789 and should be updated to match. |
-| WhatsApp | `clinic.json` → `whatsapp` | **+91 78939 36489**, approved 20 Oct 2026. It's the same number as the call number. It drives every WhatsApp button (top strip, mobile dock, contact), JSON-LD and the booking fallback. Setting `status: "placeholder"` hides them all again. |
+| Phone | `content/clinic.json` → `phone` | **+91 78939 36489** (owner, 20 Oct 2026). `e164` must be `+91` plus a 10-digit mobile. The Google listing still shows 089546 56789 and should be updated to match. |
+| WhatsApp | `content/features.json` → `whatsapp.enabled` | **Off** (owner, 1 Dec 2026). One switch for every WhatsApp button, link, booking fallback and sentence. The number itself is `clinic.json` → `whatsapp`. Turning it on: `docs/WHATSAPP.md`. |
 | Email | `clinic.json` → `email` | **Placeholder for now.** See "Swapping in the clinic email or registration number" below. |
 | Address / map pin | `clinic.json` → `address`, `maps` | `maps.geo` feeds the schema.org `GeoCoordinates`. `shareUrl` is the place's stable `?cid=` link. |
 | Opening hours | `clinic.json` → `hours.days` | Each day can have several sessions. A single session prints as "9:30 AM – 9:30 PM"; split sessions print as "Morning … & Evening …". One formatter (`src/lib/hours.ts`) feeds the top strip, hero chip, footer, Contact, FAQs, doctor pages, JSON-LD and the tenant file. |
 | Google rating | `clinic.json` → `google` | Copy the rating and review count by hand and update `checkedOn`. Shown with that date; **never** emitted as `aggregateRating` (Google treats self-served review markup on local businesses as spam). |
 | Colours / fonts | `content/brand.json` | Then run `npm run contrast` (must pass) and `npm run brand`. Fonts must be registered in `src/lib/theme.ts` (Fraunces and Plus Jakarta Sans today). Gold (`cta`) is a background only, with navy text on it. |
-| Logo | `images/spdc-logo.svg` (master), then run `npm run brand` | The clinic logo (approved 20 Oct 2026): a white tooth with a lotus on the teal tile and a gold bindu. `npm run brand` rebuilds the header mark, **favicon**, app icons and the social-share image from it, so they always match. The same `public/brand/logo-mark.png` and `src/app/icon.png` are uploaded to ClinicFlow as the white-label logo and favicon. |
-| Photos | `content/images.json`, built by `scripts/fetch-photos.mjs` | **Clinic's own photos:** drop the file in `images/`, add it to `OWN` in `scripts/fetch-photos.mjs`, run `node scripts/fetch-photos.mjs`, then add an `images.json` entry with an id starting `clinic-`, `status: "approved"` and **no `credit`** (`objectPosition` sets the focal point for cropped slots). Two are in today: `clinic-treatment-rooms` and `clinic-waiting-area`. **Stock photos** (Unsplash / Pexels, sources in `photo-credits.json`) stay `placeholder` with a `credit`, and every person shown must be Indian (owner, 20 Oct 2026). Only photos without `credit` may appear in the gallery JSON-LD or on a doctor card. |
-| Gallery | `content/gallery.json` | The clinic's own photos (`clinic-*`) have plain captions; every stock photo's caption says "(representative photo)" (a test enforces both). |
+| Logo | `images/spdc-logo.svg` (master), then run `npm run brand` | The clinic logo (approved 20 Oct 2026): a white tooth with a lotus on the teal tile and a gold bindu. `npm run brand` rebuilds the header mark, **favicon**, app icons and the social-share image from it. `scripts/staging/apply-plan.py` uploads the same `public/brand/logo-mark.png` to ClinicFlow. |
+| Photos | `content/images.json`; own photos built by `scripts/build-clinic-photos.mjs` | **Clinic's own photos:** drop the original in `images/`, add it to `CLINIC_PHOTOS` in the script (with `blur`/`patch` for anything that must not be published, such as a payment QR code), run `npm run photos`, then add an `images.json` entry with an id starting `clinic-`, the printed width and height, `status: "approved"` and **no `credit`**. `objectPosition` sets the focal point. **Stock photos** (`scripts/fetch-photos.mjs`) illustrate treatments and articles only, keep a `credit`, and every person shown must be Indian (owner, 20 Oct 2026). The hero, tour, hygiene panel and gallery accept only own photos (the build refuses a stock one). |
+| Gallery | `content/gallery.json` | The clinic's own photos only, each in one of the three categories. `apply-plan.py` uploads the same list and captions to the clinic's ClinicFlow gallery. |
+| Clinic tour | `content/tour.json` | One entry per room: photo, short text and `hotspots` (`x`/`y` are percentages of the photo). Describe only what is visible. |
+| Hero slideshow | `content/home.json` → `hero.slides` | 1 to 6 own photos; upright ones fit the frame best. The first one loads first. |
+| Feature switches | `content/features.json` | See `docs/WHATSAPP.md`. |
 | Doctors | `content/doctors.json` | See "Adding or renaming a doctor" below. `photo` takes an image id, or `null` for the initials avatar. |
 | Treatments | `content/services.json` | Visit counts always say "usually". **Never add prices.** `confirmSpecialist: true` shows the "first consultation with Dr. Ramakanth" note. |
-| "How can we help?" chips | `content/routing.json` | Each chip lists doctor ids and a treatment category. |
+| "How can we help?" finder | `content/routing.json` | Each problem lists doctor ids, a treatment category, a cautious one-line `hint` and `soon` (`true` = suggest calling). |
 | Home page | `content/home.json` | Every `stats` item must name its `source`. `beforeAfter` stays empty until real, consented photos exist. |
 | About / FAQs / Emergency | `about.json`, `faqs.json`, `emergency.json` | `{{hoursSummary}}`, `{{address}}` and `{{googleRating}}` are filled in automatically. |
 | Articles | `content/education/<slug>.md` | Front-matter is validated, and the file name must equal the `slug`. Set `reviewStatus: reviewed` once Dr. Ramakanth has checked the article. |
@@ -33,7 +36,8 @@ Every record carries `"status": "approved" | "placeholder"`. With `NEXT_PUBLIC_S
 | Menus | `content/navigation.json` | `href` may be a site path, `@portal:login` / `@portal:register` / `@portal:staffLogin`, `@call`, `@whatsapp` or an `https://` URL. Placeholder targets are hidden. |
 | Social media | `content/social.json` | An empty `url` gives a greyed-out, non-clickable icon and leaves it out of `sameAs`. |
 | Booking popup, consent, messages | `content/booking.json` | See `docs/BOOKING.md`. |
-| ClinicFlow portal links / subdomain | `content/portal.json` | Set `enterprise.subdomain` once agreed (proposed: `sriparvathi`). See `docs/WHITE_LABEL.md`. |
+| ClinicFlow portal links | `content/portal.json` | On Clinic Complete the links are `clinicflow247.com/clinic/<slug>`. The subdomain is only used on Enterprise. |
+| Plan | `content/plan.json` | `clinic_complete` + `volumeBand` (`small`, `growing`, `busy`). Run `npm run tenant`, then `apply-plan.py`. |
 
 ## Swapping in the clinic email or registration number
 

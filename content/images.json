@@ -1,5 +1,5 @@
 {
-  "_note": "Every image the site uses, by id. Components never reference /public paths directly. clinic-* are the clinic's OWN photos (approved, no credit). Every other photo is a REPRESENTATIVE stock image (Unsplash / Pexels licences, content/photo-credits.json, field credit) and every person shown is Indian (owner's request, 20 Oct 2026). The logo mark is the clinic's logo (designed by the web team, approved by the account owner 20 Oct 2026).",
+  "_note": "Every image the site uses, by id. Components never reference /public paths directly. clinic-* are the clinic's OWN photos (supplied 1 Dec 2026, approved, no credit; built by npm run photos). Every other photo is a REPRESENTATIVE stock image (Unsplash / Pexels licences, content/photo-credits.json, field credit) and every person shown is Indian (owner's request, 20 Oct 2026). The logo mark is the clinic's logo (designed by the web team, approved by the account owner 20 Oct 2026).",
   "logo": {
     "mark": {
       "src": "/brand/logo-mark.png",
@@ -20,15 +20,6 @@
       "height": 630,
       "alt": "Sri Parvathi Dental Clinic, Pathur Road Cross, Tadepalle",
       "status": "approved"
-    },
-    "hero-family": {
-      "src": "/images/photos/hero-family.jpg",
-      "width": 1600,
-      "height": 1200,
-      "alt": "Smiling young family — representative photo",
-      "status": "placeholder",
-      "credit": "Photo: Unsplash (representative)",
-      "objectPosition": "50% 35%"
     },
     "treat-general": {
       "src": "/images/photos/treat-general.jpg",
@@ -142,77 +133,109 @@
       "status": "placeholder",
       "credit": "Photo: Unsplash (representative)"
     },
-    "space-toothbrushes": {
-      "src": "/images/photos/space-toothbrushes.jpg",
-      "width": 1200,
-      "height": 900,
-      "alt": "Bamboo toothbrushes in a glass jar",
-      "status": "placeholder",
-      "credit": "Photo: Unsplash (representative)"
-    },
-    "smile-family": {
-      "src": "/images/photos/smile-family.jpg",
-      "width": 1200,
-      "height": 900,
-      "alt": "Cheerful family of four",
-      "status": "placeholder",
-      "credit": "Photo: Unsplash (representative)"
-    },
-    "smile-woman": {
-      "src": "/images/photos/smile-woman.jpg",
-      "width": 1200,
-      "height": 1400,
-      "alt": "Young woman smiling outdoors",
-      "status": "placeholder",
-      "credit": "Photo: Pexels (representative)"
-    },
-    "smile-young-woman": {
-      "src": "/images/photos/smile-young-woman.jpg",
-      "width": 1200,
-      "height": 900,
-      "alt": "Young woman in a blue saree, smiling",
-      "status": "placeholder",
-      "credit": "Photo: Pexels (representative)"
-    },
-    "smile-teen": {
-      "src": "/images/photos/smile-teen.jpg",
-      "width": 1200,
-      "height": 900,
-      "alt": "Smiling teenage girl waving",
-      "status": "placeholder",
-      "credit": "Photo: Pexels (representative)"
-    },
-    "smile-grandparents": {
-      "src": "/images/photos/smile-grandparents.jpg",
-      "width": 1200,
-      "height": 900,
-      "alt": "Grandparents laughing with their grandchild",
-      "status": "placeholder",
-      "credit": "Photo: Pexels (representative)"
-    },
-    "smile-elder": {
-      "src": "/images/photos/smile-elder.jpg",
-      "width": 1200,
-      "height": 900,
-      "alt": "Elderly man in an orange turban, smiling warmly",
-      "status": "placeholder",
-      "credit": "Photo: Pexels (representative)"
-    },
-    "clinic-treatment-rooms": {
-      "src": "/images/photos/clinic-treatment-rooms.jpg",
-      "width": 680,
-      "height": 315,
-      "alt": "The two treatment rooms at Sri Parvathi Dental Clinic, decorated with marigold garlands",
+    "clinic-chair": {
+      "src": "/images/photos/clinic-chair.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Dental chair with a chairside monitor and operating light at Sri Parvathi Dental Clinic",
       "status": "approved",
-      "objectPosition": "22% 50%"
+      "objectPosition": "55% 50%"
     },
-    "clinic-waiting-area": {
-      "src": "/images/photos/clinic-waiting-area.jpg",
-      "width": 680,
-      "height": 315,
-      "alt": "Waiting area at Sri Parvathi Dental Clinic, with a treatment room beyond",
+    "clinic-chair-tall": {
+      "src": "/images/photos/clinic-chair-tall.jpg",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Treatment room at Sri Parvathi Dental Clinic: dental chair, dentist's stool, operating light and X-ray arm",
       "status": "approved",
-      "objectPosition": "58% 50%"
+      "objectPosition": "50% 55%"
+    },
+    "clinic-chair-wide": {
+      "src": "/images/photos/clinic-chair-wide.jpg",
+      "width": 1600,
+      "height": 720,
+      "alt": "Treatment room with dental chair, monitor and stool at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "52% 50%"
+    },
+    "clinic-chair-side": {
+      "src": "/images/photos/clinic-chair-side.jpg",
+      "width": 720,
+      "height": 1600,
+      "alt": "Side view of the dental chair and its instrument arm at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "50% 55%"
+    },
+    "clinic-xray": {
+      "src": "/images/photos/clinic-xray.jpg",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Wall-mounted dental X-ray unit beside the work counter at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "55% 40%"
+    },
+    "clinic-second-room": {
+      "src": "/images/photos/clinic-second-room.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Second treatment area with a dental chair and instrument cabinets at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "45% 55%"
+    },
+    "clinic-sterilisation": {
+      "src": "/images/photos/clinic-sterilisation.jpg",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Sterilisation corner with an autoclave and a UV chamber at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "50% 45%"
+    },
+    "clinic-reception": {
+      "src": "/images/photos/clinic-reception.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Reception desk in front of blue curtains at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "52% 55%"
+    },
+    "clinic-reception-tall": {
+      "src": "/images/photos/clinic-reception-tall.jpg",
+      "width": 720,
+      "height": 1600,
+      "alt": "Reception desk, upright view, at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "50% 60%"
+    },
+    "clinic-waiting": {
+      "src": "/images/photos/clinic-waiting.jpg",
+      "width": 1600,
+      "height": 720,
+      "alt": "Waiting area with seating beside the entrance at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "55% 50%"
+    },
+    "clinic-lounge": {
+      "src": "/images/photos/clinic-lounge.jpg",
+      "width": 1600,
+      "height": 721,
+      "alt": "Waiting chairs beside the reception desk at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "45% 50%"
+    },
+    "clinic-seating": {
+      "src": "/images/photos/clinic-seating.jpg",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Patterned waiting chairs under a framed picture of Lord Venkateswara at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "50% 55%"
+    },
+    "clinic-art": {
+      "src": "/images/photos/clinic-art.jpg",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Framed splash-paint tooth artwork on display at Sri Parvathi Dental Clinic",
+      "status": "approved",
+      "objectPosition": "50% 45%"
     }
   }
 }

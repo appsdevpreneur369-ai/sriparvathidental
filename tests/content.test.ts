@@ -40,7 +40,7 @@ describe('content schema', () => {
     const c = parseAll(raw());
     expect(c['doctors.json'].doctors[0].photo).toBeNull();
     const bad = structuredClone(c);
-    bad['doctors.json'].doctors[0].photo = 'hero-family';
+    bad['doctors.json'].doctors[0].photo = 'treat-general';
     expect(checkReferences(bad).join()).toMatch(/stock photo/);
   });
 
@@ -63,6 +63,26 @@ describe('content schema', () => {
     for (const g of read('gallery.json').items) {
       if (imgs[g.image].credit) expect(g.caption).toMatch(/representative/i);
       else expect(g.caption).not.toMatch(/representative/i);
+    }
+  });
+
+  it("hero, tour, hygiene panel and gallery show only the clinic's own photos, and every photo exists on disk", () => {
+    const bad = structuredClone(parseAll(raw()));
+    bad['home.json'].hero.slides[0].image = 'treat-general';
+    bad['tour.json'].stops[0].image = 'treat-general';
+    bad['home.json'].hygiene.image = 'treat-general';
+    expect(checkReferences(bad).filter((m) => /stock photo/.test(m))).toHaveLength(3);
+    const imgs = read('images.json').images as Record<string, { src: string; credit?: string }>;
+    for (const g of read('gallery.json').items) expect(imgs[g.image].credit, g.image).toBeUndefined();
+    for (const [id, img] of Object.entries(imgs)) expect(fs.existsSync(path.join(__dirname, '..', 'public', img.src)), id).toBe(true);
+  });
+
+  it('own photos: the declared size matches the file (tour hotspots depend on the real shape)', async () => {
+    const sharp = (await import('sharp')).default;
+    for (const [id, img] of Object.entries(read('images.json').images) as [string, { src: string; width: number; height: number }][]) {
+      if (!id.startsWith('clinic-')) continue;
+      const meta = await sharp(path.join(__dirname, '..', 'public', img.src)).metadata();
+      expect([meta.width, meta.height], id).toEqual([img.width, img.height]);
     }
   });
 

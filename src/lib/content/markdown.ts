@@ -5,6 +5,9 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { z } from 'zod';
+import features from '@content/features.json';
+import { fillTemplate } from '../contact';
+import { channelPhrases } from '../features';
 import { ArticleFrontmatter, LegalFrontmatter } from './schemas';
 import { ContentError, parseFile } from './load';
 
@@ -17,7 +20,9 @@ function readDir<T extends z.ZodTypeAny>(dir: string, schema: T) {
     .filter((f) => f.endsWith('.md'))
     .sort()
     .map((f) => {
-      const { data, content } = matter(fs.readFileSync(path.join(full, f), 'utf8'));
+      const { data, content: raw } = matter(fs.readFileSync(path.join(full, f), 'utf8'));
+      // {{contactMethods}} etc. follow the WhatsApp switch, so legal text never promises a channel that is off.
+      const content = fillTemplate(raw, channelPhrases(features.whatsapp.enabled));
       const meta = parseFile(`${dir}/${f}`, schema, data) as z.infer<T> & { slug: string };
       if (`${meta.slug}.md` !== f) throw new ContentError(`${dir}/${f}`, `slug "${meta.slug}" must match the file name`);
       const html = marked.parse(content, { async: false }) as string;

@@ -19,6 +19,7 @@ const check = (scenario, pass, detail = {}) => {
 const stamp = Date.now();
 if (/clinicflow247\.com|clinicflow-frontend-\d|clinicflow-api-\d/.test(base)) throw new Error(`Refusing to run against production: ${base}`);
 let phoneSeq = Math.floor(Math.random() * 90);
+const usedTimes = new Set();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const inDialog = (scope) => (scope === 'main' ? 'main' : '[role=dialog]');
 const click = async (page, text, scope) => (await page.waitForSelector(`${inDialog(scope)} ::-p-text(${text})`, { timeout: 25000 })).click();
@@ -33,8 +34,13 @@ async function walk(page, prefix, { reason = 'Gums bleed when brushing', email, 
     await day.click();
     await page.waitForSelector(`${S} [role=radiogroup][aria-label=Time] [role=radio]`, { timeout: 25000 });
     const slots = await page.$$(`${S} [role=radiogroup][aria-label=Time] [role=radio]`);
-    const slot = slots[Math.floor(Math.random() * slots.length)];
-    const slotText = await slot.evaluate((e) => e.textContent);
+    // Never pick a time this run has already booked (the slot list is cached for a few seconds).
+    const times = await Promise.all(slots.map((s) => s.evaluate((e) => e.textContent)));
+    const free = times.map((t, i) => i).filter((i) => !usedTimes.has(times[i]));
+    const pick = free[Math.floor(Math.random() * free.length)];
+    const slot = slots[pick];
+    const slotText = times[pick];
+    usedTimes.add(slotText);
     await slot.click();
     await click(page, 'Continue', scope);
     await page.waitForSelector('#bk-name');
@@ -87,11 +93,17 @@ async function walk(page, prefix, { reason = 'Gums bleed when brushing', email, 
   const repeat = `e2e+${stamp}-repeat@spdc.test`;
   for (const n of [1, 2]) {
     await page.click('[role=dialog] button[aria-label="Close booking"]');
-    await page.click('header button[aria-haspopup=dialog]');
+    await page.click('header button.btn-cta[aria-haspopup=dialog]');
     await page.waitForSelector('[role=dialog]');
     await wait(2500);
     const rr = await walk(page, `1b-repeat-${n}`, { email: repeat });
-    if (n === 2) check('second booking with the same email → "already has a patient account"', /already has a patient account/i.test(rr.error ?? ''), rr);
+    if (n === 2) {
+      check('same email on another mobile → "already has a patient account", with sign-in and book-without-email', /already has a patient account/i.test(rr.error ?? '') && /Book without email/i.test(rr.error ?? ''), rr);
+      await click(page, 'Book without email');
+      const done = await page.waitForFunction(() => /confirmed/i.test(document.querySelector('[role=dialog] h2')?.textContent ?? ''), { timeout: 40000 }).then(() => true, () => false);
+      await shot(page, '1c-without-email');
+      check('"Book without email" completes the booking with the same code', done);
+    }
   }
   await page.keyboard.press('Escape');
   await page.goto(`${base}/about`, { waitUntil: 'load' });
@@ -118,20 +130,28 @@ async function walk(page, prefix, { reason = 'Gums bleed when brushing', email, 
   await ctx.close();
 }
 
-// 3) Whole API unreachable → WhatsApp fallback (number approved 20 Oct 2026): a pre-filled wa.me message, never "booked".
-//    (With a placeholder WhatsApp number the same case shows "not available" + Call; covered by the unit tests.)
+// 3) Whole API unreachable. WhatsApp is switched off (content/features.json) → an honest "not available" with a Call
+//    button: never a success, never a WhatsApp link. With the switch on, expect the pre-filled wa.me fallback instead.
 {
+  const whatsappOn = JSON.parse(fs.readFileSync(new URL('../../content/features.json', import.meta.url), 'utf8')).whatsapp.enabled;
   const ctx = await browser.createBrowserContext();
   const page = await ctx.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.setRequestInterception(true);
-  page.on('request', (rq) => (/\/api\/clinicflow\/|localhost:8089|clinicflow-api-staging/.test(rq.url()) ? rq.abort() : rq.continue()));
+  page.on('request', (rq) => (/\/api\/clinicflow\/|localhost:80\d\d|clinicflow-api-staging/.test(rq.url()) ? rq.abort() : rq.continue()));
   await page.goto(`${base}/book?problem=toothache`, { waitUntil: 'load' });
   await wait(3500);
-  const r = await walk(page, '3-whatsapp', { reason: null, expectOtp: false, scope: 'main' });
-  const href = await page.$eval('main a[href^="https://wa.me/"]', (a) => a.href).catch(() => '');
-  await shot(page, '3-whatsapp');
-  check('API down → WhatsApp fallback: pre-filled message to +91 78939 36489, never a success', /on WhatsApp/i.test(r.heading ?? '') && !/confirmed/i.test(r.heading ?? '') && href.startsWith('https://wa.me/917893936489?text='), { ...r, href: href.slice(0, 40) });
+  if (whatsappOn) {
+    const r = await walk(page, '3-whatsapp', { reason: null, expectOtp: false, scope: 'main' });
+    const href = await page.$eval('main a[href^="https://wa.me/"]', (a) => a.href).catch(() => '');
+    check('API down → WhatsApp fallback: pre-filled message, never a success', /on WhatsApp/i.test(r.heading ?? '') && href.startsWith('https://wa.me/917893936489?text='), { ...r, href: href.slice(0, 40) });
+  } else {
+    const text = await page.$eval('main', (m) => m.innerText);
+    const call = await page.$('main a[href="tel:+917893936489"]');
+    const wa = await page.$('a[href*="wa.me"]');
+    await shot(page, '3-unavailable');
+    check('API down, WhatsApp off → "not available" + Call, no WhatsApp link, no success', /not available|unavailable|couldn.t|call/i.test(text) && !!call && !wa && !/confirmed|Request sent/i.test(text), { text: text.slice(0, 200) });
+  }
   await ctx.close();
 }
 

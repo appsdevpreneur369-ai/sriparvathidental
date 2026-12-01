@@ -16,10 +16,10 @@ Every **Book** button (header, hero, symptom chips, doctor card, treatment pages
 | --- | --- | --- |
 | `clinicflow` | Live slots from ClinicFlow247, SMS code, a real appointment via `POST /appointments/guest-book`, and the status the API returned. | API URL + clinic slug, clinic ACTIVE, the doctor matched, this site's origin in the API's CORS list |
 | `enquiry` | Sends a real lead (`POST /clinics/public/{slug}/leads`), worded as "Request sent … not a confirmed appointment yet". | API reachable |
-| `whatsapp` | Opens a pre-filled `wa.me` message. | An **approved** WhatsApp number in `clinic.json` (approved 20 Oct 2026) |
-| *(unavailable)* | "Online booking is not available right now … Nothing has been sent", plus a Call button. Only reached if WhatsApp is set back to a placeholder. | — |
+| `whatsapp` | Opens a pre-filled `wa.me` message. | The WhatsApp switch on (`content/features.json`, **off** today) and an approved number |
+| *(unavailable)* | "Online booking is not available right now … Nothing has been sent", plus a Call button. | — |
 
-**SPDC today:** the WhatsApp number **+91 78939 36489** was approved on 20 Oct 2026, so the full chain applies: `clinicflow` → `enquiry` → `whatsapp`. If the API itself is down, the visitor gets a pre-filled WhatsApp message to the clinic ("send it on WhatsApp … confirmed only when the clinic replies"), never a fake booking. The e2e test checks this. With a placeholder WhatsApp number, the same case shows "not available" plus Call (unit-tested).
+**SPDC today:** WhatsApp is switched **off** (owner, 1 Dec 2026), so the chain is `clinicflow` → `enquiry` → "not available" plus Call. Turning the switch on restores the WhatsApp hand-off (`docs/WHATSAPP.md`).
 
 Build-time settings (local: `.env.local`; staging: Docker build args):
 
@@ -36,12 +36,16 @@ NEXT_PUBLIC_PORTAL_BASE_URL=<portal origin>   # sign-in / register links
 - `src/lib/booking/api.ts` has the zod response schemas and the error mapping (rate limit, slot taken, bad OTP, email already registered, generic conflict).
 - `src/app/api/clinicflow/[...path]` is a same-origin, allow-listed, read-only GET proxy (clinic, branches, doctors, slots). POSTs (OTP, guest-book, leads) go **straight from the visitor's browser**, because ClinicFlow rate-limits guest booking per IP.
 - The chosen slot is re-checked uncached just before booking. If it was taken meanwhile, the visitor goes back to the time step with a fresh list.
-- The benefits listed around the form come from `src/lib/plan.ts` for the clinic's plan (Enterprise). Nothing beyond the plan is promised.
+- The benefits listed around the form come from `src/lib/plan.ts` for the clinic's plan (Clinic Complete). Nothing beyond the plan is promised.
 
 ## Tests
 
 - `npm test` covers the fallback order including the unconfirmed-WhatsApp rule, the health check with a stubbed `fetch`, enquiry never faking success, error mapping, popup rules (desktop-only, 12 s, excluded paths), validation, and the routing map.
-- `node scripts/qa/e2e-booking.mjs http://localhost:3300 qa/e2e` runs against the **local** stack only (see `docs/LOCAL_STACK.md`). It covers the auto-popup leading to a live booking with OTP, a repeat email giving the "already has a patient account" message, no second auto-open, no popup on phones, doctors API down falling back to enquiry, the whole API down giving the WhatsApp hand-off, and the deep link skipping the doctor step.
+- `node scripts/qa/e2e-booking.mjs http://localhost:3300 qa/e2e` runs against the **local** stack only (see `docs/LOCAL_STACK.md`). It covers the auto-popup leading to a live booking with OTP, a repeat email giving the "already has a patient account" message, no second auto-open, no popup on phones, doctors API down falling back to enquiry, the whole API down giving "not available" plus Call (the WhatsApp hand-off when the switch is on), and the deep link skipping the doctor step.
+
+## Website enquiry form
+
+Home (`#ask`) and Contact have an "ask a question" form (`src/components/contact/EnquiryForm.tsx`, logic in `src/lib/enquiry.ts`). It sends a ClinicFlow lead (`POST /clinics/public/{slug}/leads`), which the clinic admin sees under Leads. It shows "Message sent" only when the API returns the saved lead, and otherwise an error with a Call link.
 
 ## Core behaviours worth knowing (ClinicFlow, not this repo)
 

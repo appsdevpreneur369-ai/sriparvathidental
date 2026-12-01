@@ -1,5 +1,7 @@
 import 'server-only';
-import { categories, doctorsFile, siteBooking, siteClinic, siteDoctors, siteRouting } from '../content';
+import { categories, doctorsFile, siteBooking, siteClinic, siteDoctors, siteRouting, whatsappEnabled } from '../content';
+import { fillTemplate } from '../contact';
+import { channelPhrases } from '../features';
 import { channels, portal } from '../links';
 import { fullAddress } from '../vars';
 import type { BookingClientConfig } from './config';
@@ -64,7 +66,7 @@ export function bookingClientConfig(): BookingClientConfig {
       telHref: channels.call?.href ?? null,
     },
     popup: siteBooking.popup,
-    consentText: siteBooking.consent,
+    consentText: fillTemplate(siteBooking.consent, channelPhrases(whatsappEnabled)),
     privacyHref: '/privacy',
     whatsappTemplate: siteBooking.whatsappMessage,
     enquiryTemplate: siteBooking.enquiryMessage,
