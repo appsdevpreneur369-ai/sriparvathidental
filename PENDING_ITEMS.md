@@ -23,14 +23,15 @@ Last updated 1 Dec 2026. Everything below is on the site as a **placeholder** (s
 
 **Already confirmed (20 Oct 2026):** clinic name; address (First Floor, Perreddy Complex, Pathur Road Cross, Tadepalle 522501) and map pin; **+91 78939 36489 for both calls and WhatsApp**; **clinic logo + favicon** (our design, `images/spdc-logo.svg`); hours from Google (Mon–Sat 9:30 AM–9:30 PM, Sun 10 AM–2 PM); Google rating (dated); Dr. Ramakanth, MDS leads the clinic. **1 Dec 2026:** plan **Clinic Complete** (replaces Enterprise; no white-label or hosted subdomain); WhatsApp **switched off** until the owner says otherwise.
 
-## Needs the owner (1 Dec 2026)
+## Status after the owner's answers (1 Dec 2026)
 
-| # | Item | Detail |
+| # | Item | Status |
 | --- | --- | --- |
-| A | **Run the plan on staging** | `python scripts/staging/apply-plan.py --admin-email <super admin>` (asks for the password). Until then the staging clinic is still Enterprise. |
-| B | **Approve the core WhatsApp fix** | Core ignores the per-clinic WhatsApp flag. Patch and proof in `docs/WHATSAPP.md`. Until deployed, a staging booking can send a real WhatsApp message. |
-| C | **Confirm the patient volume band** | Set to *Small* (up to 100 appointments a month). *Growing* / *Busy* change the message allowance; *Busy* adds full analytics (`content/plan.json`). |
-| D | **Check the clinic tour wording** | Item names in `content/tour.json` were read from the photos (autoclave, UV chamber, X-ray unit); the clinic should confirm them. |
+| A | Plan on staging | **Done 1 Dec 2026.** `apply-plan.py` ran against staging: Clinic Complete, WhatsApp switch off, review link, logo, cover photo and 13 gallery photos, all 13 checks passed. |
+| B | Core WhatsApp fix (per-clinic flag) | **On hold** at the owner's request. Until it is deployed, WhatsApp is live on the staging platform: no test bookings with other people's numbers. See `docs/WHATSAPP.md`. |
+| C | Volume band | **Confirmed Small** (up to 100 appointments a month). |
+| D | Clinic tour wording | Waiting for the clinic to confirm the item names in `content/tour.json` (autoclave, UV chamber, X-ray unit). |
+| E | Clinic email and Dr. Ramakanth's registration number | Waiting for the clinic. Swap steps in `docs/EDITING.md`. |
 
 ## Blockers outside the clinic (ClinicFlow team)
 

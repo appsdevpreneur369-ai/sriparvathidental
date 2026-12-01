@@ -52,7 +52,7 @@ In Git Bash, prefix scripts that take `/paths` with `MSYS_NO_PATHCONV=1`.
 2. [x] 13 new clinic photos; hero showcase, clinic tour with hotspots, photo viewer, symptom finder, search, enquiry form, live next slot, hover animations (1 Dec 2026)
 3. [x] Plan → Clinic Complete: plan gate, tenant file, `apply-plan.py`; WhatsApp switch off (1 Dec 2026)
 4. [x] Tests (1 Dec 2026): `docs/E2E_2026-12-01.md`
-5. [ ] Owner: run `apply-plan.py` on staging; approve the core WhatsApp patch; confirm the volume band (`PENDING_ITEMS.md`)
+5. [x] Owner ran `apply-plan.py` on staging (1 Dec 2026, 13/13 checks); volume band Small confirmed. [ ] Core WhatsApp patch on hold (`docs/WHATSAPP.md`); clinic email and registration number pending (`PENDING_ITEMS.md`)
 6. [ ] Production (needs the owner's approval)
 
 ## Deployments
@@ -75,7 +75,8 @@ History (staging):
 | --- | --- | --- | --- |
 | 2026-10-20 | `bf57d53` | `spdc-frontend-staging-00001-k6f` | First deploy after the owner's APPROVED. 15 pages 200, `/login` + `/register` 307 to the staging portal, 404 page, noindex header + robots Disallow, no ERROR logs. |
 | 2026-10-20 | (ClinicFlow API, env only) | `clinicflow-api-staging-00095-8ts` | Added this origin to `APP_CORS_ALLOWEDORIGINS` (rollback `00094-xgm`). Verified: SPDC, DRSDC, SMSDC origins allowed, unknown origin refused, API 200, no ERROR logs. |
-| 2026-12-01 | `7699841` | `spdc-frontend-staging-00002-p9q` | New clinic photos, Clinic Complete plan, WhatsApp off, new UI (owner asked for push + staging, 1 Dec 2026). 16 pages 200, noindex, `/login` 307 to the staging portal. The staging clinic record is still Enterprise until `apply-plan.py` is run. |
+| 2026-12-01 | `7699841` | `spdc-frontend-staging-00002-p9q` | New clinic photos, Clinic Complete plan, WhatsApp off, new UI (owner asked for push + staging, 1 Dec 2026). 16 pages 200, noindex, `/login` 307 to the staging portal. |
+| 2026-12-01 | (ClinicFlow staging data) | n/a | Owner ran `apply-plan.py`: staging clinic is now Clinic Complete (Small), WhatsApp override off, review link set, logo, cover and 13 gallery photos uploaded. |
 
 Redeploy staging (all NEXT_PUBLIC_* values are baked in at build time):
 
